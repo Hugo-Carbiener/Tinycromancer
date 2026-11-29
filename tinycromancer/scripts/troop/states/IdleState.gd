@@ -7,7 +7,7 @@ func get_next_state() -> StateMachine.STATES:
 	if troop.is_dead(): 
 		return StateMachine.STATES.DEAD
 	
-	if troop.target != null:
+	if troop.target_module.target != null:
 		return StateMachine.STATES.ADVANCE if !troop.is_target_in_range() else StateMachine.STATES.ATTACK
 	
 	return StateMachine.STATES.IDLE

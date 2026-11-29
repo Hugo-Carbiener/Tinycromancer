@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://btexsgmdg4dip"]
+[gd_scene load_steps=51 format=3 uid="uid://btexsgmdg4dip"]
 
 [ext_resource type="Script" uid="uid://bbgwe3ab56xsc" path="res://scripts/troop/Troop.gd" id="1_88h1p"]
 [ext_resource type="Texture2D" uid="uid://36j20a6ajpre" path="res://sprites/assets_base-enemy-death.png" id="2_88h1p"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d0jltjcj8j18f" path="res://sprites/assets_corpse-res-2.png" id="6_056ia"]
 [ext_resource type="Script" uid="uid://d32el1d16ipa2" path="res://scripts/troop/CombatModule.gd" id="7_fjwtp"]
 [ext_resource type="Script" uid="uid://cfv33gebg2a7j" path="res://scripts/troop/MovementModule.gd" id="8_ihrgh"]
+[ext_resource type="Script" uid="uid://dj8sow3h1gdxo" path="res://scripts/troop/TargetModule.gd" id="11_iox3g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hib16"]
 atlas = ExtResource("2_88h1p")
@@ -299,11 +300,16 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ublrq"]
 radius = 4.0
 
-[node name="TroopEnemy" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bpgk"]
+radius = 50.0
+
+[node name="TroopEnemy" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module", "target_module")]
+collision_layer = 5
 script = ExtResource("1_88h1p")
 combat_module = NodePath("CombatModule")
 movement_module = NodePath("MovementModule")
 animation_module = NodePath("Animated sprite")
+target_module = NodePath("TargetModule")
 type = 2
 
 [node name="Animated sprite" type="AnimatedSprite2D" parent="."]
@@ -333,3 +339,12 @@ shape = SubResource("CircleShape2D_ublrq")
 path_desired_distance = 3.0
 target_desired_distance = 3.0
 path_postprocessing = 1
+
+[node name="TargetModule" type="Area2D" parent="."]
+collision_mask = 4
+script = ExtResource("11_iox3g")
+detection_range = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetModule"]
+shape = SubResource("CircleShape2D_7bpgk")
+debug_color = Color(0.9892592, 0.102313034, 3.85046e-07, 0.41960785)
