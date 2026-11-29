@@ -22,15 +22,11 @@ func setup():
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	troop = get_parent()
-	match (troop.faction):
-		CombatManager.FACTIONS.ALLIES: 
-			collision_mask = 2
-		CombatManager.FACTIONS.ENEMIES: 
-			collision_mask = 3
+	troops_in_detection_range = []
 
 func check_target():
 	if target == null || target.is_dead() || target.is_marked_as_dead() || (has_attack_target && is_target_to_far()):
-		if is_potential_targets_in_detection_range():
+		if !has_potential_targets_in_detection_range():
 			target = get_closest_target()
 			has_attack_target = false
 		else:
@@ -49,7 +45,7 @@ func on_body_entered(troop_entered: Node2D):
 func on_body_exited(troop_exited: Node2D):
 	troops_in_detection_range.erase(troop_exited)
 
-func is_potential_targets_in_detection_range():
+func has_potential_targets_in_detection_range() -> bool:
 	var temp_troops_in_detection_range = troops_in_detection_range
 	for t in temp_troops_in_detection_range:
 		if t.is_dead():
@@ -61,11 +57,11 @@ func is_potential_targets_in_detection_range():
 func define_target() -> Troop:
 	match targeting_criteria:
 		CRITERIA.CLOSEST:
-			get_closest_target()
+			return get_closest_target()
 		CRITERIA.LOWEST:
-			get_lowest_target()
+			return get_lowest_target()
 		CRITERIA.FURTHEST:
-			get_furthest_target()
+			return get_furthest_target()
 	return null
 	
 func is_target_to_far() -> bool:

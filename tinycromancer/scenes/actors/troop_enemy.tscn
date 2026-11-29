@@ -341,7 +341,7 @@ target_desired_distance = 3.0
 path_postprocessing = 1
 
 [node name="TargetModule" type="Area2D" parent="."]
-collision_mask = 4
+collision_mask = 2
 script = ExtResource("11_iox3g")
 detection_range = 11
 
