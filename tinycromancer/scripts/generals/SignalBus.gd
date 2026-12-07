@@ -12,3 +12,4 @@ signal shop_clicked
 # ui signals
 signal resource_amount_updated
 signal tab_clicked
+signal ritual_recipe_clicked

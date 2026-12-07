@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0ohcfuvmw4aj" path="res://scripts/ui/components/tooltips/RitualTooltip.gd" id="1_h6k5r"]
 [ext_resource type="Texture2D" uid="uid://uyv5tn0tqnw1" path="res://sprites/UI_tooltip-background.png" id="2_vxuom"]
-[ext_resource type="LabelSettings" uid="uid://cmwa08oev84t" path="res://fonts/in-inset.tres" id="3_gtvch"]
+[ext_resource type="LabelSettings" uid="uid://cmwa08oev84t" path="res://fonts/in-inset-down.tres" id="3_gtvch"]
 [ext_resource type="Texture2D" uid="uid://bkl56jqhe3j5j" path="res://sprites/UI_troop-gunner-icon.png" id="4_xsr7v"]
 [ext_resource type="Texture2D" uid="uid://cucjh283fkpvy" path="res://sprites/UI_dark-magic-icon.png" id="5_6e003"]
 

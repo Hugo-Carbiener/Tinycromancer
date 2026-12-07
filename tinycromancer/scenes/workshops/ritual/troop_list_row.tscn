@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6d32t8r45uwt"]
+
+[ext_resource type="Script" uid="uid://cfhw0b53mcyh1" path="res://scripts/ui/workshops-scene/ritual-scene/TroopListRow.gd" id="1_csrfh"]
+[ext_resource type="Texture2D" uid="uid://d3ukmefo88e7t" path="res://sprites/UI_closed-indicator.png" id="1_lshko"]
+[ext_resource type="Texture2D" uid="uid://cetw22suv34h6" path="res://sprites/UI_opened-indicator.png" id="2_csrfh"]
+
+[node name="Troop list row" type="MarginContainer" node_paths=PackedStringArray("troop_count_container", "opened_indicator", "closed_indicator", "button")]
+offset_right = 36.0
+offset_bottom = 32.0
+script = ExtResource("1_csrfh")
+troop_count_container = NodePath("Troop list row padding/Container/Troop count container")
+opened_indicator = NodePath("Troop list row padding/Container/Indicator container/Opened indicator")
+closed_indicator = NodePath("Troop list row padding/Container/Indicator container/Closed indicator")
+button = NodePath("Button")
+
+[node name="Button" type="TextureButton" parent="."]
+layout_mode = 2
+
+[node name="Troop list row padding" type="MarginContainer" parent="." node_paths=PackedStringArray("troop_count_container", "opened_indicator", "closed_indicator")]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_csrfh")
+troop_count_container = NodePath("Container/Troop count container")
+opened_indicator = NodePath("Container/Indicator container/Opened indicator")
+closed_indicator = NodePath("Container/Indicator container/Closed indicator")
+
+[node name="Container" type="HBoxContainer" parent="Troop list row padding"]
+layout_mode = 2
+
+[node name="Troop count container" type="MarginContainer" parent="Troop list row padding/Container"]
+layout_mode = 2
+
+[node name="Indicator container" type="MarginContainer" parent="Troop list row padding/Container"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Closed indicator" type="TextureRect" parent="Troop list row padding/Container/Indicator container"]
+layout_mode = 2
+texture = ExtResource("1_lshko")
+stretch_mode = 3
+
+[node name="Opened indicator" type="TextureRect" parent="Troop list row padding/Container/Indicator container"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_csrfh")
+stretch_mode = 3

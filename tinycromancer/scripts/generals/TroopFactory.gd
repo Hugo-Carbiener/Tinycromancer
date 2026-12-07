@@ -26,7 +26,7 @@ var troop_scenes_by_id : Dictionary[TROOP_TYPES, PackedScene] = {
 	TROOP_TYPES.ENEMY_BASE_TROOP : enemy_base_troop_scene,
 }
 
-func create_troop(troop_id : TROOP_TYPES, faction : CombatManager.FACTIONS, _magic : RitualFactory.MAGIC = RitualFactory.MAGIC.DEFAULT) -> Troop:
+func create_troop(troop_id : TROOP_TYPES, faction : CombatManager.FACTIONS, _magic : RitualFactory.MAGIC = RitualFactory.MAGIC.BLOOD) -> Troop:
 	var troop : Troop = troop_scenes_by_id[troop_id].instantiate()
 	troop.faction = faction
 	troop.magic = _magic

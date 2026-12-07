@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dr5edav3chhjl"]
 
 [ext_resource type="Texture2D" uid="uid://bdijdc3i0gjrg" path="res://sprites/UI_rock-frame-tame.png" id="1_7x5sp"]
-[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset.tres" id="2_7x5sp"]
+[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset-large.tres" id="2_7x5sp"]
 [ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="3_g5hem"]
 [ext_resource type="Texture2D" uid="uid://cjfxyyravvdyp" path="res://sprites/UI_inset.png" id="3_mvm3e"]
 

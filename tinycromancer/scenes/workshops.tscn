@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://dqja72kf7bd2v"]
 
 [ext_resource type="Texture2D" uid="uid://be6ka7hq7wiqd" path="res://sprites/UI_header.png" id="1_rar4c"]
-[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset.tres" id="2_4oi2o"]
+[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset-large.tres" id="2_4oi2o"]
 [ext_resource type="Script" uid="uid://bcckfnhfg2ea2" path="res://scripts/ui/workshops-scene/WorkshopManager.gd" id="2_cmljf"]
 [ext_resource type="Texture2D" uid="uid://8gik00cwsxir" path="res://sprites/UI_base-frame.png" id="3_n2h7y"]
 [ext_resource type="Texture2D" uid="uid://bbse63uiv8ett" path="res://sprites/UI_rock-frame.png" id="3_w753w"]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cs6e8d254i0o5"]
 
 [ext_resource type="PackedScene" uid="uid://dr5edav3chhjl" path="res://scenes/ui-components/squad.tscn" id="1_cjb02"]
-[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset.tres" id="2_sh8qd"]
+[ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset-large.tres" id="2_sh8qd"]
 
 [node name="Warcamp" type="MarginContainer"]
 anchors_preset = 15

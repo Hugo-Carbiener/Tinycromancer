@@ -33,7 +33,7 @@ func spend_rest_currency():
 	var soul_amount = UserData.resources[ResourceManager.Resources.BASIC_SOUL]
 	if soul_amount <= 0: return
 
-	var base_troop_key = [TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DEFAULT]
+	var base_troop_key = [TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.BLOOD]
 	if not UserData.troops.has(base_troop_key):
 		UserData.troops[base_troop_key] = soul_amount
 	else:
@@ -43,7 +43,7 @@ func spend_rest_currency():
 
 func set_enemy_troops() -> Dictionary[Array, int]:
 	#TODO : améliorer avec les nouvelles troop
-	return {[TroopFactory.TROOP_TYPES.ENEMY_BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : UserData.level_number * 10}
+	return {[TroopFactory.TROOP_TYPES.ENEMY_BASE_TROOP, RitualFactory.MAGIC.BLOOD] : UserData.level_number * 10}
 
 func register_troop(troop : Troop):
 	match (troop.faction):

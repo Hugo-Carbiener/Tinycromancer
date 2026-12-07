@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8yoh1bs34ymi" path="res://sprites/UI_troop-base-icon.png" id="4_p7cbh"]
 [ext_resource type="Script" uid="uid://dr0kcfpotgyj" path="res://scripts/ui/components/tooltips/TooltipFactory.gd" id="5_0nm10"]
 
-[node name="Ritual recipe" type="MarginContainer" node_paths=PackedStringArray("background_texture", "outline_texture", "troop_texture", "tooltip")]
+[node name="Ritual recipe" type="MarginContainer" node_paths=PackedStringArray("background_texture", "outline_texture", "troop_texture", "tooltip", "button")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -22,7 +22,8 @@ script = ExtResource("1_p7cbh")
 background_texture = NodePath("Scroll background")
 outline_texture = NodePath("Scroll outline")
 troop_texture = NodePath("Troop sprite")
-tooltip = NodePath("Tooltip")
+tooltip = NodePath("Button/Tooltip")
+button = NodePath("Button")
 
 [node name="Scroll background" type="TextureRect" parent="."]
 layout_mode = 2
@@ -43,8 +44,14 @@ texture = ExtResource("4_p7cbh")
 stretch_mode = 3
 flip_h = true
 
-[node name="Tooltip" type="Control" parent="."]
+[node name="Button" type="TextureButton" parent="."]
 layout_mode = 2
+mouse_filter = 1
+
+[node name="Tooltip" type="Control" parent="Button"]
+anchors_preset = 0
+offset_right = 48.0
+offset_bottom = 48.0
 tooltip_text = "."
 mouse_filter = 1
 script = ExtResource("5_0nm10")
