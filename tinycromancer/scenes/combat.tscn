@@ -187,10 +187,6 @@ lich_manager = NodePath("Lich manager")
 
 [node name="Spawner" type="Node2D" parent="." node_paths=PackedStringArray("allies_spawn", "enemies_spawn")]
 script = ExtResource("3_aic3r")
-ally_troops = Dictionary[int, int]({
-0: 15
-})
-enemy_troops = null
 allies_spawn = NodePath("../Allies spawn")
 enemies_spawn = NodePath("../Enemiess spawn")
 

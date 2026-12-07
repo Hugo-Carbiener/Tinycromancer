@@ -6,10 +6,10 @@ var troop : Troop
 @export var collision_shape : CollisionShape2D
 @export_range(0,20,1) var cowardice : int
 
-## @export var weight : int$ 
 var initial_position : Vector2
 
 func setup():
+	# Must be called after troop is set in hierarchy
 	troop = get_parent()
 	initial_position = global_position
 

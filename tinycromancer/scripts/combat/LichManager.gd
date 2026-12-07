@@ -19,5 +19,5 @@ func play_lich_spell():
 	play("spell-2")
 
 func play_corpse_resurrection():
-	for enemy in CombatManager.instance.enemies:
+	for enemy in CombatManager.instance.enemy_troops:
 		enemy.animation_module.play_resurrection_animation()
