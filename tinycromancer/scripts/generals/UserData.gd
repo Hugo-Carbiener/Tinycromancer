@@ -11,9 +11,9 @@ var troops : Dictionary[Array, int] = {
 	[TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.UNHOLY] : 2,
 }
 var ritual_recipes : Array[RitualRecipe] = [
-	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),
-	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.BLOOD, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),
-	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),
+	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK, {ResourceManager.Resources.BASIC_SOUL: 10}, 0),
+	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.BLOOD, {ResourceManager.Resources.BASIC_SOUL: 10}, 2),
+	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK, {ResourceManager.Resources.BASIC_SOUL: 10}, 3),
 	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.UNHOLY, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),
 	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.BLOOD, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),
 	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.UNHOLY, {ResourceManager.Resources.BASIC_SOUL: 10}, 1),

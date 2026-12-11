@@ -18,6 +18,7 @@ const RITUAL_PER_PAGE = 3
 @export var troop_detail_magic_icon : TextureRect
 @export var troop_detail_cost : Label 
 @export var troop_detail_soul_icon : TextureRect
+@export var troop_detail_uses : Label
 
 var selected_ritual_recipe : RitualRecipe
 var page_indicators : Array[PageIndicator]
@@ -125,15 +126,18 @@ func dispatch_selected_recipe(recipe : RitualRecipe):
 	troop_detail_troop_icon.texture = TroopFactory.troop_icons[recipe.troop_type]
 	troop_detail_magic_icon.texture = RitualFactory.icons[recipe.magic_type]
 	troop_detail_cost.text = "x" + str(recipe.resource_cost[ResourceManager.Resources.BASIC_SOUL])
+	troop_detail_uses.text = str(recipe.uses_left) + "/" + str(recipe.max_uses) + " Uses" if recipe.max_uses > 0 else "Unlimited uses"
 	troop_detail_troop_icon.modulate.a = 0
 	troop_detail_cost.modulate.a = 0
 	troop_detail_soul_icon.modulate.a = 0
 	troop_detail_magic_icon.modulate.a = 0
+	troop_detail_uses.modulate.a = 0
 	
 	await AnimationsUtils.fade(troop_detail_troop_icon, 1., 0.2)
 	AnimationsUtils.fade(troop_detail_cost, 1., 0.2)
 	await AnimationsUtils.fade(troop_detail_soul_icon, 1., 0.2)
 	await AnimationsUtils.fade(troop_detail_magic_icon, 1., 0.2)
+	await AnimationsUtils.fade(troop_detail_uses, 1., 0.2)
 
 func unselect_ritual_recipe():
 	no_recipe_selected_area.visible = true

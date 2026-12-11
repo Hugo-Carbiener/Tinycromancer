@@ -7,8 +7,13 @@ const troop_list_row_scene : PackedScene = preload("res://scenes/workshops/ritua
 @export var opened_indicator : TextureRect
 @export var closed_indicator : TextureRect
 @export var button : TextureButton
+@export var collasped_area_container : Control
+@export var blood_count_label : Label
+@export var dark_count_label : Label
+@export var unholy_count_label : Label
 
 var is_opened = false
+var opened_minimum_size : Vector2
 
 static func create_troop_list_row(troop_type : TroopFactory.TROOP_TYPES, troop_amount_blood : int, troop_amount_dark : int, troop_amount_unholy : int) -> TroopListRow:
 	var list_row = troop_list_row_scene.instantiate()
@@ -20,9 +25,24 @@ func setup(troop_type : TroopFactory.TROOP_TYPES, troop_amount_blood : int, troo
 	closed_indicator.visible = true
 	button.pressed.connect(toggle)
 	var troop_count = TroopCount.create_troop_count(troop_type, troop_amount_blood + troop_amount_dark + troop_amount_unholy)
+	# setup collasped area
+	blood_count_label.text = "x" + str(troop_amount_blood)
+	dark_count_label.text = "x" + str(troop_amount_dark)
+	unholy_count_label.text = "x" + str(troop_amount_unholy)
+	opened_minimum_size = collasped_area_container.get_combined_minimum_size()
+	collasped_area_container.custom_minimum_size = collasped_area_container.get_combined_minimum_size()
+	collasped_area_container.custom_minimum_size.y = 0.
 	troop_count_container.add_child(troop_count)
 
 func toggle():
+	is_opened = !is_opened
 	opened_indicator.visible = is_opened
 	closed_indicator.visible = !is_opened
-	is_opened = !is_opened
+	toggle_collapsed_area()
+
+func toggle_collapsed_area():
+	var from = opened_minimum_size.y if !is_opened else 0.
+	var to = opened_minimum_size.y if is_opened else 0.
+	var tween = get_tree().create_tween()
+	tween.tween_property(collasped_area_container, "custom_minimum_size:y", to, Constants.SHORT_TRANSITION_DURATION).from(from).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished

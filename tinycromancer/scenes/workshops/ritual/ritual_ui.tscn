@@ -59,7 +59,7 @@ VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_24dqy")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_dv510")
 VScrollBar/styles/scroll = SubResource("StyleBoxTexture_43x3y")
 
-[node name="Ritual" type="MarginContainer" node_paths=PackedStringArray("troop_table", "ritual_recipe_container", "page_indicator_container", "previous_page_button", "next_page_button", "recipe_selected_area", "no_recipe_selected_area", "scroll_icon", "troop_icon", "troop_detail_troop_icon", "troop_detail_magic_icon", "troop_detail_cost", "troop_detail_soul_icon")]
+[node name="Ritual" type="MarginContainer" node_paths=PackedStringArray("troop_table", "ritual_recipe_container", "page_indicator_container", "previous_page_button", "next_page_button", "recipe_selected_area", "no_recipe_selected_area", "scroll_icon", "troop_icon", "troop_detail_troop_icon", "troop_detail_magic_icon", "troop_detail_cost", "troop_detail_soul_icon", "troop_detail_uses")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -75,14 +75,15 @@ ritual_recipe_container = NodePath("HBoxContainer/Left area margin/HBoxContainer
 page_indicator_container = NodePath("HBoxContainer/Left area margin/HBoxContainer/Scroll list margin/Scroll area container/Scroll list area/Scroll area content container/Page indicator padding/Page indicator container")
 previous_page_button = NodePath("HBoxContainer/Left area margin/HBoxContainer/Scroll list margin/Scroll area container/Previous page button")
 next_page_button = NodePath("HBoxContainer/Left area margin/HBoxContainer/Scroll list margin/Scroll area container/Next page button")
-recipe_selected_area = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area")
-no_recipe_selected_area = NodePath("HBoxContainer/Left area margin/HBoxContainer/No selected recipe area")
-scroll_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Icon margin/Scroll icon")
-troop_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Icon margin/Troop icon")
-troop_detail_troop_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container/Troop icon")
-troop_detail_magic_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used/Troop icon")
-troop_detail_cost = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer/Cost amount")
-troop_detail_soul_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer/Soul icon")
+recipe_selected_area = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area")
+no_recipe_selected_area = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/No selected recipe area")
+scroll_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Icon margin/Scroll icon")
+troop_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Icon margin/Troop icon")
+troop_detail_troop_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container/Troop icon")
+troop_detail_magic_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used/Troop icon")
+troop_detail_cost = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer/Cost amount")
+troop_detail_soul_icon = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer/Soul icon")
+troop_detail_uses = NodePath("HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin/Selected scroll uses text margin/Uses label")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -90,7 +91,7 @@ layout_mode = 2
 [node name="Left area margin" type="MarginContainer" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
+size_flags_stretch_ratio = 2.0
 
 [node name="HBoxContainer" type="VBoxContainer" parent="HBoxContainer/Left area margin"]
 layout_mode = 2
@@ -148,7 +149,7 @@ theme_override_constants/margin_right = 8
 
 [node name="Ritual recipe container" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Scroll list margin/Scroll area container/Scroll list area/Scroll area content container/Scroll list padding"]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="Page indicator padding" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Scroll list margin/Scroll area container/Scroll list area/Scroll area content container"]
@@ -170,128 +171,158 @@ texture_disabled = ExtResource("4_ulgud")
 stretch_mode = 3
 flip_h = true
 
-[node name="selected recipe area" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer"]
+[node name="Recipe area" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 48
 
-[node name="Selected recipe container" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area"]
+[node name="selected recipe area" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="Selected recipe container" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area"]
 layout_mode = 2
 
-[node name="Icon margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container"]
+[node name="Icon margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container"]
 layout_mode = 2
 
-[node name="Scroll slot" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Icon margin"]
+[node name="Scroll slot" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Icon margin"]
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("13_35wal")
 stretch_mode = 3
 
-[node name="Scroll icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Icon margin"]
+[node name="Scroll icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Icon margin"]
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("9_35wal")
 stretch_mode = 3
 
-[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Icon margin"]
+[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Icon margin"]
 layout_mode = 2
 texture = ExtResource("10_35wal")
 stretch_mode = 3
 
-[node name="Selected scroll detail margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container"]
+[node name="Selected scroll detail margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container"]
 layout_mode = 2
-theme_override_constants/margin_top = 16
+size_flags_horizontal = 3
+theme_override_constants/margin_bottom = 8
 
-[node name="Selected scroll detail container" type="VBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin"]
+[node name="Selected scroll detail container" type="VBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin"]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="Selected scroll detail padding" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container"]
+[node name="Selected scroll detail padding" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container"]
 layout_mode = 2
 
-[node name="Troop created container" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
+[node name="Troop created container" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
 layout_mode = 2
 
-[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container"]
+[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container"]
 layout_mode = 2
 texture = ExtResource("12_tb5qn")
 stretch_mode = 3
 
-[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container"]
+[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Troop created container"]
 layout_mode = 2
 texture = ExtResource("10_35wal")
 stretch_mode = 3
 
-[node name="Cost container" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
+[node name="Cost container" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
 layout_mode = 2
 
-[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container"]
+[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container"]
 layout_mode = 2
 texture = ExtResource("12_tb5qn")
 stretch_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container"]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Soul icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer"]
+[node name="Soul icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer"]
 layout_mode = 2
 texture = ExtResource("12_s6kld")
 stretch_mode = 3
 
-[node name="Cost amount" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer"]
+[node name="Cost amount" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Cost container/VBoxContainer"]
 layout_mode = 2
 text = "x10"
 label_settings = ExtResource("13_s6kld")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Magic used" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
+[node name="Magic used" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding"]
 layout_mode = 2
 
-[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used"]
+[node name="Inset" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used"]
 layout_mode = 2
 texture = ExtResource("12_tb5qn")
 stretch_mode = 3
 
-[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used"]
+[node name="Troop icon" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll detail padding/Magic used"]
 layout_mode = 2
 texture = ExtResource("5_p6vkc")
 stretch_mode = 3
 
-[node name="Selected scroll uses margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container"]
+[node name="Selected scroll uses margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container"]
+custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 
-[node name="Uses label" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin"]
+[node name="Selected scroll uses background margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin"]
 layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="TextureRect" type="NinePatchRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin/Selected scroll uses background margin"]
+layout_mode = 2
+texture = ExtResource("5_obarf")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Selected scroll uses text margin" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin"]
+layout_mode = 2
+theme_override_constants/margin_top = 5
+
+[node name="Uses label" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/selected recipe area/Selected recipe container/Selected scroll detail margin/Selected scroll detail container/Selected scroll uses margin/Selected scroll uses text margin"]
+layout_mode = 2
+size_flags_vertical = 1
 text = "1 / 1 Uses"
 label_settings = ExtResource("6_0idc0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="No selected recipe area" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer"]
+[node name="No selected recipe area" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 48
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
 
-[node name="Selected recipe container" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/No selected recipe area"]
+[node name="Selected recipe container" type="HBoxContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/No selected recipe area"]
 layout_mode = 2
 
-[node name="Scroll slot" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/No selected recipe area/Selected recipe container"]
+[node name="Scroll slot" type="TextureRect" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/No selected recipe area/Selected recipe container"]
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("13_35wal")
 stretch_mode = 3
 
-[node name="Scroll slot text padding" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/No selected recipe area/Selected recipe container"]
+[node name="Scroll slot text padding" type="MarginContainer" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/No selected recipe area/Selected recipe container"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_right = 32
 
-[node name="Label" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/No selected recipe area/Selected recipe container/Scroll slot text padding"]
+[node name="Label" type="Label" parent="HBoxContainer/Left area margin/HBoxContainer/Recipe area/No selected recipe area/Selected recipe container/Scroll slot text padding"]
 layout_mode = 2
-text = "Click on a scroll to select it..."
+text = "Click on a scroll 
+to select it..."
 label_settings = ExtResource("6_0idc0")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -303,6 +334,7 @@ size_flags_horizontal = 3
 [node name="Right area margin" type="MarginContainer" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
 
 [node name="Troop area background inset" type="NinePatchRect" parent="HBoxContainer/Right area margin"]
 layout_mode = 2
@@ -317,9 +349,7 @@ layout_mode = 2
 
 [node name="Troop area padding" type="MarginContainer" parent="HBoxContainer/Right area margin/Troop area padding"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
 [node name="Troop area container" type="VBoxContainer" parent="HBoxContainer/Right area margin/Troop area padding/Troop area padding"]
@@ -339,3 +369,4 @@ theme = SubResource("Theme_dy20t")
 
 [node name="Troop list container" type="VBoxContainer" parent="HBoxContainer/Right area margin/Troop area padding/Troop area padding/Troop area container/ScrollContainer"]
 layout_mode = 2
+size_flags_horizontal = 3

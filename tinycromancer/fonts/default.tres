@@ -5,13 +5,13 @@
 [resource]
 font = ExtResource("1_q43l0")
 font_size = 8
-font_color = Color(0.63529414, 0.30588236, 0.6862745, 1)
+font_color = Color(0.4711346, 0.2004543, 0.5129689, 1)
 stacked_shadow_count = 4
 stacked_shadow_0/offset = Vector2(1, 0)
-stacked_shadow_0/color = Color(0.23529412, 0.09019608, 0.24705882, 1)
+stacked_shadow_0/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 stacked_shadow_1/offset = Vector2(-1, 0)
-stacked_shadow_1/color = Color(0.23529412, 0.09019608, 0.24705882, 1)
+stacked_shadow_1/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 stacked_shadow_2/offset = Vector2(0, 1)
-stacked_shadow_2/color = Color(0.23529412, 0.09019608, 0.24705882, 1)
+stacked_shadow_2/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 stacked_shadow_3/offset = Vector2(0, -1)
-stacked_shadow_3/color = Color(0.23529412, 0.09019608, 0.24705882, 1)
+stacked_shadow_3/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
