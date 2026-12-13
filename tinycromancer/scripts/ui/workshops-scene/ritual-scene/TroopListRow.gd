@@ -4,6 +4,8 @@ const troop_list_row_scene : PackedScene = preload("res://scenes/workshops/ritua
 
 @export_group("Components")
 @export var troop_count_container : Control
+@export var troop_icon : TextureRect
+@export var troop_amount : Label
 @export var opened_indicator : TextureRect
 @export var closed_indicator : TextureRect
 @export var button : TextureButton
@@ -24,7 +26,8 @@ func setup(troop_type : TroopFactory.TROOP_TYPES, troop_amount_blood : int, troo
 	opened_indicator.visible = false
 	closed_indicator.visible = true
 	button.pressed.connect(toggle)
-	var troop_count = TroopCount.create_troop_count(troop_type, troop_amount_blood + troop_amount_dark + troop_amount_unholy)
+	troop_icon.texture = TroopFactory.troop_icons[troop_type]
+	troop_amount.text = "x" + str(troop_amount_blood + troop_amount_dark + troop_amount_unholy)
 	# setup collasped area
 	blood_count_label.text = "x" + str(troop_amount_blood)
 	dark_count_label.text = "x" + str(troop_amount_dark)
@@ -32,7 +35,7 @@ func setup(troop_type : TroopFactory.TROOP_TYPES, troop_amount_blood : int, troo
 	opened_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size.y = 0.
-	troop_count_container.add_child(troop_count)
+
 
 func toggle():
 	is_opened = !is_opened

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://2hqdqq1gsv5b"]
+
+[ext_resource type="Texture2D" uid="uid://cfgylxr5ls1p0" path="res://sprites/UI_currency-icon.png" id="3_mwbht"]
+[ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="4_dsm73"]
+
+[node name="Cost display" type="MarginContainer"]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_mwbht")
+
+[node name="Text margin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+
+[node name="Currency amount" type="Label" parent="HBoxContainer/Text margin"]
+layout_mode = 2
+text = "999"
+label_settings = ExtResource("4_dsm73")

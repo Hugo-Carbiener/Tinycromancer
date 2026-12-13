@@ -1,8 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://dvqisxfn5k07"]
+[gd_scene load_steps=4 format=3 uid="uid://cwcdwkevlsrwa"]
 
-[ext_resource type="Script" uid="uid://bqy5m10s4q3l7" path="res://scripts/ui/components/TroopCount.gd" id="1_k3fgo"]
 [ext_resource type="Texture2D" uid="uid://bkl56jqhe3j5j" path="res://sprites/UI_troop-gunner-icon.png" id="2_oktjd"]
 [ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="3_185e3"]
+
+[sub_resource type="GDScript" id="GDScript_5lup0"]
+script/source = "class_name TroopCount extends Control
+
+const troop_count_scene : PackedScene = preload(\"res://scenes/ui-components/troop_count.tscn\")
+
+@export_group(\"Components\")
+@export var icon : TextureRect
+@export var amount : Label
+
+static func create_troop_count(troop_type : TroopFactory.TROOP_TYPES, troop_amount : int) -> TroopCount:
+	var troop_count = troop_count_scene.instantiate()
+	troop_count.setup(troop_type, troop_amount)
+	return troop_count
+
+func setup(troop_type : TroopFactory.TROOP_TYPES, troop_amount : int):
+	icon.texture = TroopFactory.troop_icons[troop_type]
+	amount.text = \"x\" + str(troop_amount)
+"
 
 [node name="Troop count" type="MarginContainer" node_paths=PackedStringArray("icon", "amount")]
 anchors_preset = 8
@@ -16,7 +34,7 @@ offset_right = 17.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_k3fgo")
+script = SubResource("GDScript_5lup0")
 icon = NodePath("container/Troop icon")
 amount = NodePath("container/Troop amount")
 
