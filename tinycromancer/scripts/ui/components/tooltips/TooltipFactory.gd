@@ -17,3 +17,5 @@ func _make_custom_tooltip(for_text):
 	match tooltip_type:
 		TYPE.RITUAL:
 			return preloaded_tooltip.duplicate();
+	return
+			

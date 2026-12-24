@@ -43,7 +43,7 @@ func spend_rest_currency():
 
 func set_enemy_troops() -> Dictionary[Array, int]:
 	#TODO : améliorer avec les nouvelles troop
-	return {[TroopFactory.TROOP_TYPES.ENEMY_BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : UserData.level_number * 10}
+	return {[TroopFactory.TROOP_TYPES.ENEMY_BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : UserData.level_number * 50}
 
 func register_troop(troop : Troop):
 	match (troop.faction):

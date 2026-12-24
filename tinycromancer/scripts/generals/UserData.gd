@@ -3,12 +3,12 @@ extends Node
 var resources : Dictionary[ResourceManager.Resources, int]
 var level_number : int = 1
 var troops : Dictionary[Array, int] = {
-	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : 5,
-	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK] : 5,
+	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : 10,
+	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DARK] : 10,
 	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.BLOOD] : 5,
 	[TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.UNHOLY] : 5,
-	[TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.DARK] : 3,
-	[TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.UNHOLY] : 2,
+	[TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.DARK] : 10,
+	[TroopFactory.TROOP_TYPES.GUNNER, RitualFactory.MAGIC.UNHOLY] : 10,
 }
 var ritual_recipes : Array[RitualRecipe] = [
 	RitualRecipe.create_ritual(TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DEFAULT, {}, 1),

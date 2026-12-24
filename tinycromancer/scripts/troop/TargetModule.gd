@@ -67,6 +67,40 @@ func define_target() -> Troop:
 func is_target_to_far() -> bool:
 	var distance_to_target = troop.global_position.distance_to(target.global_position)
 	return distance_to_target <= max_distance_to_target
+	
+func get_mask_by_faction_targeted():
+	match faction_targeted:
+		CombatManager.FACTIONS.ALLIES:
+			return 2
+		CombatManager.FACTIONS.ENEMIES:
+			return 4
+	printerr("Unknown faction targeted")
+	return
+
+func get_troops_from_targeted_factions_in_circle_around_current(ray : int):
+	var space_state = get_world_2d().direct_space_state
+	
+	var shape = CircleShape2D.new()
+	shape.radius = ray
+	var params = PhysicsShapeQueryParameters2D.new()
+	params.shape = shape
+	params.collide_with_bodies = true
+	params.collide_with_areas = false
+	params.collision_mask = get_mask_by_faction_targeted()
+	params.exclude = [self]
+	
+	var results = space_state.intersect_shape(params,100000)
+	
+	var troops_collided = []
+	
+	for result in results:
+		troops_collided.append(result['collider'])
+	
+	return troops_collided
+	
+	
+func get_potential_targets_in_attack_range():
+	return get_troops_from_targeted_factions_in_circle_around_current(troop.combat_module.attack_range)
 
 
 ## target criteria function : 
@@ -87,4 +121,14 @@ func get_lowest_target():
 	pass
 	
 func get_furthest_target():
-	pass
+	var potential_targets = get_potential_targets_in_attack_range()
+	var current_target = null
+	var meilleur_score := -INF
+	
+	for potential_target in potential_targets:
+		var score = abs(troop.global_position.x - potential_target.global_position.x)
+		
+		if score > meilleur_score:
+			meilleur_score = score
+			current_target = potential_target
+	return current_target
