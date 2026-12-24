@@ -19,7 +19,7 @@ func dispatch_souls():
 	var currency_icon = currency_icon_scene.instantiate()
 	currency_icon.modulate.a = 0
 	currency_icon.scale = Vector2.ONE * 1.5
-	for i in range(CombatManager.instance.enemies.size()):
+	for i in range(CombatManager.instance.enemy_troops.size()):
 		var current_icon = currency_icon.duplicate()
 		soul_container.add_child(current_icon)
 		AnimationsUtils.fade(current_icon, 1., Constants.DEFAULT_TRANSITION_DURATION, Constants.DEFAULT_TRANSITION_DURATION/2 * (i - 1))

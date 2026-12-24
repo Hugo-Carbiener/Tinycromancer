@@ -11,10 +11,13 @@ static var instance : CombatManager
 @export var spawner : Spawner
 @export var lich_manager : LichManager
 
-var allies : Array[Troop]
+var allies_census : Dictionary[Array, int]
+var enemies_census : Dictionary[Array, int]
+var ally_troops : Array[Troop]
 var alive_allies : Array[Troop]
-var enemies : Array[Troop]
+var enemy_troops : Array[Troop]
 var alive_enemies : Array[Troop]
+
 var is_fight_started : bool = false
 var shot_id : int = 0
 
@@ -24,16 +27,19 @@ func _ready() -> void:
 	build_level()
 
 func build_level():
-	spend_rest_currency()
-	spawner.ally_troops = UserData.troops
-	spawner.enemy_troops = set_enemy_troops()
-	spawner.spawn_troops()
-	
+	#spend_rest_currency()
+	allies_census = UserData.troops
+	enemies_census = get_enemy_troops()
+	ally_troops = spawner.spawn_troops_from_faction(FACTIONS.ALLIES)
+	enemy_troops = spawner.spawn_troops_from_faction(FACTIONS.ENEMIES)
+	alive_allies = ally_troops.duplicate()
+	alive_enemies = enemy_troops.duplicate()
+ 
 func spend_rest_currency():
 	var soul_amount = UserData.resources[ResourceManager.Resources.BASIC_SOUL]
 	if soul_amount <= 0: return
 
-	var base_troop_key = [TroopFactory.TROOP_TYPES.BASE_TROOP, RitualFactory.MAGIC.DEFAULT]
+	var base_troop_key = [TroopFactory.TROOPS.BASE_TROOP, RitualFactory.MAGICS.BLOOD]
 	if not UserData.troops.has(base_troop_key):
 		UserData.troops[base_troop_key] = soul_amount
 	else:
@@ -41,21 +47,12 @@ func spend_rest_currency():
 	SignalBus.resource_amount_updated.emit(ResourceManager.Resources.BASIC_SOUL, soul_amount, 0)
 	UserData.resources.set(ResourceManager.Resources.BASIC_SOUL, 0)
 
-func set_enemy_troops() -> Dictionary[Array, int]:
+func get_enemy_troops() -> Dictionary[Array, int]:
 	#TODO : améliorer avec les nouvelles troop
-	return {[TroopFactory.TROOP_TYPES.ENEMY_BASE_TROOP, RitualFactory.MAGIC.DEFAULT] : UserData.level_number * 50}
+	return {[TroopFactory.TROOPS.ENEMY_BASE_TROOP, RitualFactory.MAGICS.BLOOD] : UserData.level_number * 10}
 
-func register_troop(troop : Troop):
-	match (troop.faction):
-		FACTIONS.ALLIES: 
-			allies.append(troop)
-			alive_allies.append(troop)
-		FACTIONS.ENEMIES: 
-			enemies.append(troop)
-			alive_enemies.append(troop)
-
-func get_opponents(faction : FACTIONS) -> Array[Troop]:
-	return enemies if faction == FACTIONS.ALLIES else allies
+func get_ally_troops() -> Dictionary[Array, int]:
+	return allies_census
 
 func get_alive_opponents(faction : FACTIONS) -> Array[Troop]:
 	return alive_enemies if faction == FACTIONS.ALLIES else alive_allies
@@ -87,36 +84,36 @@ func _physics_process(delta: float) -> void:
 
 ## execute the action of each troop by alternating between teams
 func execute_troop_actions(delta: float):
-	var max_troop_amount = max(allies.size(), enemies.size())
+	var max_troop_amount = max(ally_troops.size(), enemy_troops.size())
 	for i in range(max_troop_amount):
-		if allies.size() > i:
-			var current_troop = allies[i]
+		if ally_troops.size() > i:
+			var current_troop = ally_troops[i]
 			
 			current_troop.current_state.process(delta,current_troop.target_module.target)
-		if enemies.size() > i:
-			var current_troop = enemies[i]
+		if enemy_troops.size() > i:
+			var current_troop = enemy_troops[i]
 
 			current_troop.current_state.process(delta,current_troop.target_module.target)
 
 func check_troop_targets():
-	var max_troop_amount = max(allies.size(), enemies.size())
+	var max_troop_amount = max(ally_troops.size(), enemy_troops.size())
 	for i in range(max_troop_amount):
-		if allies.size() > i:
-			if !allies[i].is_marked_as_dead():
-				allies[i].target_module.check_target()
-		if enemies.size() > i:
-			if !enemies[i].is_marked_as_dead():
-				enemies[i].target_module.check_target()
+		if ally_troops.size() > i:
+			if !ally_troops[i].is_marked_as_dead():
+				ally_troops[i].target_module.check_target()
+		if enemy_troops.size() > i:
+			if !enemy_troops[i].is_marked_as_dead():
+				enemy_troops[i].target_module.check_target()
 
 func check_troop_states():
-	var max_troop_amount = max(allies.size(), enemies.size())
+	var max_troop_amount = max(ally_troops.size(), enemy_troops.size())
 	for i in range(max_troop_amount):
-		if allies.size() > i:
-			if !allies[i].is_marked_as_dead(): 
-				allies[i].check_state()
-		if enemies.size() > i:
-			if !enemies[i].is_marked_as_dead():
-				enemies[i].check_state()
+		if ally_troops.size() > i:
+			if !ally_troops[i].is_marked_as_dead(): 
+				ally_troops[i].check_state()
+		if enemy_troops.size() > i:
+			if !enemy_troops[i].is_marked_as_dead():
+				enemy_troops[i].check_state()
 
 func check_win_condition():
 	var enemies_alive = get_alive_opponents(FACTIONS.ALLIES)
@@ -139,7 +136,7 @@ func is_back_to_base(alive_troops : Array[Troop]):
 
 func win_fight():
 	var soul_amount = UserData.resources[ResourceManager.Resources.BASIC_SOUL]
-	var new_soul_amount = UserData.resources[ResourceManager.Resources.BASIC_SOUL] + enemies.size()
+	var new_soul_amount = UserData.resources[ResourceManager.Resources.BASIC_SOUL] + enemy_troops.size()
 	SignalBus.resource_amount_updated.emit(ResourceManager.Resources.BASIC_SOUL,  soul_amount, new_soul_amount)
 	UserData.resources.set(ResourceManager.Resources.BASIC_SOUL, new_soul_amount)
 	await lich_manager.on_fight_win()
@@ -158,7 +155,3 @@ func loose_fight():
 	await lich_manager.on_fight_lost()
 	SignalBus.on_loss.emit()
 	get_tree().quit()
-
-func get_opponents_in_state(faction : FACTIONS, state: StateMachine.STATES) -> Array[Troop]:
-	var opps = enemies if faction == FACTIONS.ALLIES else allies
-	return opps.filter(func(troop): return troop.current_state.get_state_id() == state)

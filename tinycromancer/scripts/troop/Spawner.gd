@@ -1,7 +1,5 @@
 class_name Spawner extends Node2D
  
-var ally_troops : Dictionary[Array, int]
-var enemy_troops : Dictionary[Array, int]
 @export_group("Components")
 @export var allies_spawn : Node2D
 @export var enemies_spawn : Node2D
@@ -11,10 +9,6 @@ var vertical_offset_spawn_position : float
 var step : int = 11
 var max_troop_by_row : int = 20
 var current_troop_by_row
-
-func spawn_troops():
-	spawn_troops_from_faction(CombatManager.FACTIONS.ALLIES)
-	spawn_troops_from_faction(CombatManager.FACTIONS.ENEMIES)
 
 func reset_vertical_offset_spawn_position(number_troops_of_type : int):
 	if number_troops_of_type%2 == 0:
@@ -47,25 +41,22 @@ func determine_spawn_troop_position(troop : Troop, number_troops_of_type : int):
 			troop.global_position = Vector2(furthest_troop.global_position.x,(troop.global_position.y + vertical_offset_spawn_position))
 			update_vertical_offset_spawn_position()
 
-func spawn_troops_from_faction(faction : CombatManager.FACTIONS):
-	var troops = {}
+func spawn_troops_from_faction(faction : CombatManager.FACTIONS) -> Array[Troop]:
+	var troops : Array[Troop] = []
 	var spawn = null
 	furthest_troop = null
 	current_troop_by_row = 0
 	
-	match(faction):
-		CombatManager.FACTIONS.ALLIES:
-			troops = ally_troops
-			spawn = allies_spawn
-		CombatManager.FACTIONS.ENEMIES:
-			troops = enemy_troops
-			spawn = enemies_spawn
+	var troop_census = CombatManager.instance.allies_census if faction == CombatManager.FACTIONS.ALLIES else CombatManager.instance.enemies_census
+	spawn = allies_spawn if faction == CombatManager.FACTIONS.ALLIES else enemies_spawn
 	
-	for troop_key in troops.keys():
-		var troup_amount = troops[troop_key]
-		for i in range(troup_amount):
-			var new_troop = TroopFactory.create_troop(troop_key[0], faction, troop_key[1])
-			spawn.add_child(new_troop)
-			determine_spawn_troop_position(new_troop, troup_amount)
-			new_troop.setup()
+	for troop_key in troop_census.keys():
+		var troop_amount = troop_census[troop_key] 
+		for i in range(troop_amount):
+			var troop = TroopFactory.create_troop(troop_key[0], faction, troop_key[1])
+			spawn.add_child(troop)
+			determine_spawn_troop_position(troop, troop_amount)
+			troop.setup()
+			troops.append(troop)
 			current_troop_by_row += 1
+	return troops

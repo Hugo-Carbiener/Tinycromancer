@@ -33,7 +33,7 @@ func _ready() -> void:
 func setup():
 	SignalBus.tab_clicked.connect(on_tab_selected)
 	init_resources()
-	generateTabs()
+	generate_tabs()
 	open_default_scene()
 
 func init_resources():
@@ -41,7 +41,7 @@ func init_resources():
 		var resource_display = ResourceDisplay.create_resource_display(resources)
 		resource_container.add_child(resource_display)
 
-func generateTabs():
+func generate_tabs():
 	for tabData in tabDataList:
 		var tab = Tab.create_tab(tabData)
 		tabs.append(tab)
