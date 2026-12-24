@@ -1,32 +1,31 @@
 extends Node2D
 
-enum MAGIC {
-	DEFAULT,
+enum MAGICS {
 	BLOOD,
 	DARK,
 	UNHOLY,
 }
 
-var magicNames : Dictionary[MAGIC, String] = {
-	MAGIC.DEFAULT : "Base magic",
-	MAGIC.BLOOD : "Blood magic",
-	MAGIC.DARK : "Dark magic",
-	MAGIC.UNHOLY : "Unholy magic",
+var magicNames : Dictionary[MAGICS, String] = {
+	MAGICS.BLOOD : "Blood magic",
+	MAGICS.DARK : "Dark magic",
+	MAGICS.UNHOLY : "Unholy magic",
 }
 
-var scrollPerMagic : Dictionary[MAGIC, Texture2D] = {
-	MAGIC.DEFAULT : preload("res://sprites/UI_default-magic-scroll.png"),
-	MAGIC.BLOOD : preload("res://sprites/UI_blood-magic-scroll.png"),
-	MAGIC.DARK : preload("res://sprites/UI_dark-magic-scroll.png"),
-	MAGIC.UNHOLY : preload("res://sprites/UI_unholy-magic-scroll.png"),
+var scrollPerMagic : Dictionary[MAGICS, Texture2D] = {
+	MAGICS.BLOOD : preload("res://sprites/UI_blood-magic-scroll.png"),
+	MAGICS.DARK : preload("res://sprites/UI_dark-magic-scroll.png"),
+	MAGICS.UNHOLY : preload("res://sprites/UI_unholy-magic-scroll.png"),
 }
 
-var icons : Dictionary[MAGIC, Texture2D] = {
-	MAGIC.DEFAULT : preload("res://sprites/UI_base-magic-icon.png"),
-	MAGIC.BLOOD : preload("res://sprites/UI_blood-magic-icon.png"),
-	MAGIC.DARK : preload("res://sprites/UI_dark-magic-icon.png"),
-	MAGIC.UNHOLY : preload("res://sprites/UI_unholy-magic-icon.png"),
+var icons : Dictionary[MAGICS, Texture2D] = {
+	MAGICS.BLOOD : preload("res://sprites/UI_blood-magic-icon.png"),
+	MAGICS.DARK : preload("res://sprites/UI_dark-magic-icon.png"),
+	MAGICS.UNHOLY : preload("res://sprites/UI_unholy-magic-icon.png"),
 }
+
+func get_random_magic_type() -> MAGICS:
+	return MAGICS.values()[randi() % MAGICS.values().size()]
 
 func get_random_ritual() -> RitualRecipe:
-	return null
+	return RitualRecipe.create_ritual(TroopFactory.get_random_troop_type(), get_random_magic_type(), {ResourceManager.Resources.BASIC_SOUL: randi() % (Constants.RITUAL_MAX_COST - Constants.RITUAL_MIN_COST) + Constants.RITUAL_MIN_COST}, randi() % Constants.RITUAL_MAX_USES)

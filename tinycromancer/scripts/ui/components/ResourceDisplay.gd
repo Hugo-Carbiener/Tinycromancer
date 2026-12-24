@@ -18,16 +18,6 @@ func setup_resource(_target_resource : ResourceManager.Resources):
 	SignalBus.resource_amount_updated.connect(dispatch_currency)
 	update_resource()
 
-static func create_cost_display(_target_resource : ResourceManager.Resources, _amount : int) -> ResourceDisplay:
-	var cost_display = resource_display_scene.instantiate()
-	cost_display.setup_cost(_target_resource, _amount)
-	return cost_display
-
-func setup_cost(_target_resource : ResourceManager.Resources, _amount : int):
-	target_resource = _target_resource
-	resource_icon.texture = ResourceManager.resource_icons[target_resource]
-	resource_amount_label.text = str(_amount)
-
 func update_resource():
 	resource_amount_label.text = str(UserData.resources[target_resource])
 

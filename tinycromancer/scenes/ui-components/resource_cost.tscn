@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://2hqdqq1gsv5b"]
+
+[ext_resource type="Script" uid="uid://bt7gbcjmp5qay" path="res://scripts/ui/components/ResourceCost.gd" id="1_prnsi"]
+[ext_resource type="Texture2D" uid="uid://cfgylxr5ls1p0" path="res://sprites/UI_currency-icon.png" id="3_mwbht"]
+[ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="4_dsm73"]
+
+[node name="Cost display" type="MarginContainer" node_paths=PackedStringArray("resource_amount_label", "resource_icon")]
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+script = ExtResource("1_prnsi")
+resource_amount_label = NodePath("HBoxContainer/Text margin/Currency amount")
+resource_icon = NodePath("HBoxContainer/Icon")
+missing_resource_color = Color(0.6790662, 0.0895905, 0.11533088, 1)
+filled_resource_color = Color(1.8049032e-07, 0.4538483, 5.7756904e-07, 1)
+default_color = Color(0.50534403, 0.5053441, 0.50534403, 1)
+highlight_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_mwbht")
+
+[node name="Text margin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+
+[node name="Currency amount" type="Label" parent="HBoxContainer/Text margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80514294, 1.347661e-06, 0.44522732, 1)
+text = "999"
+label_settings = ExtResource("4_dsm73")

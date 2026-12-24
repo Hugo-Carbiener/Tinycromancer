@@ -1,6 +1,6 @@
 class_name PageIndicator extends TextureRect
 
-const page_indicator_scene : PackedScene = preload("res://scenes/workshops/ritual/page-indicator.tscn")
+const page_indicator_scene : PackedScene = preload("res://scenes/workshops/ritual/page_indicator.tscn")
 
 @export var selected_page_texture : Texture2D
 @export var not_selected_page_texture : Texture2D

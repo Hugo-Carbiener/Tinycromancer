@@ -19,5 +19,5 @@ func setup(ritual_recipe : RitualRecipe):
 	magic_label.text = RitualFactory.magicNames[ritual_recipe.magic_type]
 	uses_label.text = str(ritual_recipe.uses_left) + "/" + str(ritual_recipe.max_uses) + " Uses"
 	for cost_type in ritual_recipe.resource_cost.keys():
-		var resource_display = ResourceDisplay.create_cost_display(cost_type, ritual_recipe.resource_cost[cost_type])
+		var resource_display = ResourceCost.create_resource_cost(cost_type, ritual_recipe.resource_cost[cost_type], false)
 		cost_container.add_child(resource_display)

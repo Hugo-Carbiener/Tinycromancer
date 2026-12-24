@@ -11,3 +11,8 @@ const NB_FIGHT_TO_WIN = 10;
 
 # ORDERING LAYERS
 const CORPSE_Z_ORDER = -10
+
+# Ritual constants
+const RITUAL_MIN_COST = 10
+const RITUAL_MAX_COST = 50
+const RITUAL_MAX_USES = 5
