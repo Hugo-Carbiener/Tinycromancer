@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://pwbbiwor0jd8"]
+[gd_scene load_steps=38 format=3 uid="uid://pwbbiwor0jd8"]
 
 [ext_resource type="Script" uid="uid://bbgwe3ab56xsc" path="res://scripts/troop/Troop.gd" id="1_k10xu"]
 [ext_resource type="Texture2D" uid="uid://8yoh1bs34ymi" path="res://sprites/UI_troop-base-icon.png" id="2_h1jwv"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bjsnk6i1rqmcw" path="res://sprites/assets_idle.png" id="4_goe17"]
 [ext_resource type="Script" uid="uid://cfv33gebg2a7j" path="res://scripts/troop/MovementModule.gd" id="4_ublrq"]
 [ext_resource type="Texture2D" uid="uid://3xxvh3iy6c2k" path="res://sprites/assets_walk.png" id="5_l6a4b"]
+[ext_resource type="Script" uid="uid://dj8sow3h1gdxo" path="res://scripts/troop/TargetModule.gd" id="10_rtxe6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vv70"]
 atlas = ExtResource("2_khboo")
@@ -204,11 +205,16 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ublrq"]
 radius = 4.0
 
-[node name="Troop" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_h1jwv"]
+radius = 50.0
+
+[node name="Troop" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module", "target_module")]
+collision_layer = 3
 script = ExtResource("1_k10xu")
 combat_module = NodePath("CombatModule")
 movement_module = NodePath("MovementModule")
 animation_module = NodePath("Animated sprite")
+target_module = NodePath("TargetModule")
 icon = ExtResource("2_h1jwv")
 
 [node name="Animated sprite" type="AnimatedSprite2D" parent="."]
@@ -238,3 +244,13 @@ shape = SubResource("CircleShape2D_ublrq")
 path_desired_distance = 3.0
 target_desired_distance = 3.0
 path_postprocessing = 1
+
+[node name="TargetModule" type="Area2D" parent="."]
+collision_mask = 4
+script = ExtResource("10_rtxe6")
+detection_range = 11
+faction_targeted = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetModule"]
+shape = SubResource("CircleShape2D_h1jwv")
+debug_color = Color(0.9892592, 0.102313034, 3.85046e-07, 0.41960785)
