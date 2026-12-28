@@ -8,4 +8,5 @@ script = ExtResource("1_18jo1")
 icon_texture = ExtResource("1_p4q7f")
 tab_title = "Shop"
 destination_workshop = 1
+font_color = Color(0.63529414, 0.30588236, 0.6862745, 1)
 metadata/_custom_type_script = "uid://duq4e2d2wmcso"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buht83oj3rot"
-path="res://.godot/imported/UI_rock-frame-outline.png-22d15fec8d91db0871400ecd8e594c58.ctex"
+uid="uid://b5kxu3f5oq0al"
+path="res://.godot/imported/UI_anim_candle-5-lit.png-eaf8b44384bda6590e76f2a5c4b6ec55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/UI_rock-frame-outline.png"
-dest_files=["res://.godot/imported/UI_rock-frame-outline.png-22d15fec8d91db0871400ecd8e594c58.ctex"]
+source_file="res://sprites/UI_anim_candle-5-lit.png"
+dest_files=["res://.godot/imported/UI_anim_candle-5-lit.png-eaf8b44384bda6590e76f2a5c4b6ec55.ctex"]
 
 [params]
 

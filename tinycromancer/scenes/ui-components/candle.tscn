@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://c4ueijjhc2fwo"]
+
+[ext_resource type="Script" uid="uid://dw4mcxid0cy5l" path="res://scripts/ui/components/Candle.gd" id="1_ga6xx"]
+[ext_resource type="Texture2D" uid="uid://cfmm0blp6xv5e" path="res://sprites/UI_anim_candle-1-lit.png" id="1_yr3be"]
+[ext_resource type="Script" uid="uid://c1hy62tqlely3" path="res://scripts/utils/AnimatedTextureRect.gd" id="2_ga6xx"]
+[ext_resource type="Texture2D" uid="uid://dnneft4rs24jy" path="res://sprites/UI_anim_candle-1-unlit.png" id="4_cji3d"]
+[ext_resource type="Texture2D" uid="uid://deejfahcq07gu" path="res://sprites/UI_circle.png" id="5_7kl6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juiuv"]
+atlas = ExtResource("1_yr3be")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxjcn"]
+atlas = ExtResource("4_cji3d")
+region = Rect2(0, 0, 32, 32)
+
+[node name="Candle" type="MarginContainer" node_paths=PackedStringArray("lit_candle", "unlit_candle", "light_point")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ga6xx")
+lit_candle = NodePath("Lit candle sprite")
+unlit_candle = NodePath("Unlit candle sprite")
+light_point = NodePath("Light container/PointLight2D")
+
+[node name="Lit candle sprite" type="TextureRect" parent="."]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_juiuv")
+stretch_mode = 3
+script = ExtResource("2_ga6xx")
+frames_per_row = 6
+frames_per_column = 1
+frames_per_second = 7.0
+
+[node name="Unlit candle sprite" type="TextureRect" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_qxjcn")
+stretch_mode = 3
+script = ExtResource("2_ga6xx")
+frames_per_row = 6
+frames_per_column = 1
+frames_per_second = 7.0
+
+[node name="Light container" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PointLight2D" type="PointLight2D" parent="Light container"]
+z_index = 100
+position = Vector2(16, 16)
+scale = Vector2(2, 2)
+color = Color(0.84705883, 0.3764706, 0.0627451, 0.45882353)
+energy = 0.0
+range_layer_max = 1
+texture = ExtResource("5_7kl6f")
+offset = Vector2(-8, -8)

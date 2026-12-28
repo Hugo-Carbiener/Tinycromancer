@@ -1,10 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://dqja72kf7bd2v"]
+[gd_scene load_steps=10 format=3 uid="uid://dqja72kf7bd2v"]
 
 [ext_resource type="Texture2D" uid="uid://be6ka7hq7wiqd" path="res://sprites/UI_header.png" id="1_rar4c"]
 [ext_resource type="LabelSettings" uid="uid://dam3vf6vqbayh" path="res://fonts/inset-large.tres" id="2_4oi2o"]
 [ext_resource type="Script" uid="uid://bcckfnhfg2ea2" path="res://scripts/ui/workshops-scene/WorkshopManager.gd" id="2_cmljf"]
 [ext_resource type="Texture2D" uid="uid://8gik00cwsxir" path="res://sprites/UI_base-frame.png" id="3_n2h7y"]
-[ext_resource type="Texture2D" uid="uid://bbse63uiv8ett" path="res://sprites/UI_rock-frame.png" id="3_w753w"]
 [ext_resource type="Script" uid="uid://duq4e2d2wmcso" path="res://scripts/ui/workshops-scene/TabData.gd" id="3_y0seh"]
 [ext_resource type="Resource" uid="uid://6ymk7jjjdvdf" path="res://resources/RitualTabData.tres" id="4_iusj4"]
 [ext_resource type="Resource" uid="uid://c2ejtohg4n6ki" path="res://resources/ShopTabData.tres" id="5_5e252"]
@@ -73,15 +72,6 @@ layout_mode = 2
 [node name="Resources container" type="MarginContainer" parent="CanvasLayer/UI/VBoxContainer/Content padding/VBoxContainer/Subtitle margin"]
 layout_mode = 2
 size_flags_horizontal = 0
-
-[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/UI/VBoxContainer/Content padding/VBoxContainer/Subtitle margin/Resources container"]
-layout_mode = 2
-texture = ExtResource("3_w753w")
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-axis_stretch_horizontal = 1
 
 [node name="Resources padding" type="MarginContainer" parent="CanvasLayer/UI/VBoxContainer/Content padding/VBoxContainer/Subtitle margin/Resources container"]
 layout_mode = 2

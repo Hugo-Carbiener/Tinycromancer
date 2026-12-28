@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgxm4kvwutb21"
-path="res://.godot/imported/UI_base-magic-icon.png-3e75b0fa5a59ed9f6c4b16fa8ea168a2.ctex"
+uid="uid://bcmjsp3akt1dv"
+path="res://.godot/imported/UI_circle-frame.png-0d93065761a0f7317af018f8cc267f18.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/UI_base-magic-icon.png"
-dest_files=["res://.godot/imported/UI_base-magic-icon.png-3e75b0fa5a59ed9f6c4b16fa8ea168a2.ctex"]
+source_file="res://sprites/UI_circle-frame.png"
+dest_files=["res://.godot/imported/UI_circle-frame.png-0d93065761a0f7317af018f8cc267f18.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjpb5of2ue1td"
-path="res://.godot/imported/UI_inset-highlight.png-9d33c63f9f771735a1879fbebd9f607f.ctex"
+uid="uid://c4wppv3plau82"
+path="res://.godot/imported/UI_rounded-square.png-7b546e98e0c8af2f09cd2345f399a7f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/UI_inset-highlight.png"
-dest_files=["res://.godot/imported/UI_inset-highlight.png-9d33c63f9f771735a1879fbebd9f607f.ctex"]
+source_file="res://sprites/UI_rounded-square.png"
+dest_files=["res://.godot/imported/UI_rounded-square.png-7b546e98e0c8af2f09cd2345f399a7f9.ctex"]
 
 [params]
 

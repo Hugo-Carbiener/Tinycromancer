@@ -1,5 +1,6 @@
 extends Node
 
+@warning_ignore_start("unused_signal")
 # game signals
 signal on_battle_started
 signal on_win 

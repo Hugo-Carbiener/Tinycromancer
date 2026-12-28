@@ -13,7 +13,7 @@ enum TYPE {
 	RITUAL
 }
 
-func _make_custom_tooltip(for_text):
+func _make_custom_tooltip(_for_text):
 	match tooltip_type:
 		TYPE.RITUAL:
 			return preloaded_tooltip.duplicate();

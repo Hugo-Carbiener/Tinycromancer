@@ -18,6 +18,8 @@ static func create_tab(tabData : TabData) -> Tab:
 func setup(tabData : TabData):
 	icon_sprite.texture = tabData.icon_texture
 	title_label.text = tabData.tab_title
+	title_label.label_settings = title_label.label_settings.duplicate()
+	title_label.label_settings.font_color = tabData.font_color
 	tab_destination = tabData.destination_workshop
 	button.toggled.connect(on_toggle)
 	unselect()

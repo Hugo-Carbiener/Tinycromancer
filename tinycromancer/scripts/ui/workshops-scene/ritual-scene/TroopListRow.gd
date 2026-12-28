@@ -6,6 +6,7 @@ const troop_list_row_scene : PackedScene = preload("res://scenes/workshops/ritua
 @export var troop_count_container : Control
 @export var troop_icon : TextureRect
 @export var troop_amount : Label
+@export var highlight_texture : NinePatchRect
 @export var opened_indicator : TextureRect
 @export var closed_indicator : TextureRect
 @export var button : TextureButton
@@ -26,6 +27,8 @@ func setup(troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amo
 	opened_indicator.visible = false
 	closed_indicator.visible = true
 	button.pressed.connect(toggle)
+	mouse_entered.connect(on_mouse_enter)
+	mouse_exited.connect(on_mouse_exit)
 	troop_icon.texture = TroopFactory.troop_icons[troop_type]
 	troop_amount.text = "x" + str(troop_amount_blood + troop_amount_dark + troop_amount_unholy)
 	# setup collasped area
@@ -35,7 +38,6 @@ func setup(troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amo
 	opened_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size.y = 0.
-
 
 func toggle():
 	is_opened = !is_opened
@@ -49,3 +51,10 @@ func toggle_collapsed_area():
 	var tween = get_tree().create_tween()
 	tween.tween_property(collasped_area_container, "custom_minimum_size:y", to, Constants.SHORT_TRANSITION_DURATION).from(from).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
+
+func on_mouse_enter():
+	highlight_texture.visible = true
+	
+func on_mouse_exit():
+	highlight_texture.visible = false
+	
