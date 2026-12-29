@@ -28,4 +28,4 @@ func get_random_magic_type() -> MAGICS:
 	return MAGICS.values()[randi() % MAGICS.values().size()]
 
 func get_random_ritual() -> RitualRecipe:
-	return RitualRecipe.create_ritual(TroopFactory.get_random_troop_type(), get_random_magic_type(), {ResourceManager.Resources.BASIC_SOUL: randi() % (Constants.RITUAL_MAX_COST - Constants.RITUAL_MIN_COST) + Constants.RITUAL_MIN_COST}, randi() % Constants.RITUAL_MAX_USES)
+	return RitualRecipe.new(TroopFactory.get_random_troop_type(), get_random_magic_type(), {ResourceManager.Resources.BASIC_SOUL: randi() % (Constants.RITUAL_MAX_COST - Constants.RITUAL_MIN_COST) + Constants.RITUAL_MIN_COST}, randi() % Constants.RITUAL_MAX_USES)

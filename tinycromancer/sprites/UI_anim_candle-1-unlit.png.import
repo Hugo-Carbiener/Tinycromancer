@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uyv5tn0tqnw1"
-path="res://.godot/imported/UI_tooltip-background.png-0df0016a469bd2db8882db8c9dafa2c0.ctex"
+uid="uid://dnneft4rs24jy"
+path="res://.godot/imported/UI_anim_candle-1-unlit.png-fc2b21a2be942e1ec730beb6beb4df16.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/UI_tooltip-background.png"
-dest_files=["res://.godot/imported/UI_tooltip-background.png-0df0016a469bd2db8882db8c9dafa2c0.ctex"]
+source_file="res://sprites/UI_anim_candle-1-unlit.png"
+dest_files=["res://.godot/imported/UI_anim_candle-1-unlit.png-fc2b21a2be942e1ec730beb6beb4df16.ctex"]
 
 [params]
 

@@ -68,6 +68,26 @@ func animate_integer(method : Callable, from : int, to : int, duration : float =
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
+func animate_float(method : Callable, from : float, to : float, duration : float = Constants.DEFAULT_TRANSITION_DURATION):
+	var tween = get_tree().create_tween()
+	tween.tween_method(
+		method, # The update function
+		from,                                        # Start value
+		to,                                          # End value
+	duration                                         # Time in seconds
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await tween.finished
+
+func animate_color(method : Callable, from : Color, to : Color, duration : float = Constants.DEFAULT_TRANSITION_DURATION):
+	var tween = get_tree().create_tween()
+	tween.tween_method(
+		method, # The update function
+		from,                                        # Start value
+		to,                                          # End value
+	duration                                         # Time in seconds
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await tween.finished
+
 func make_float(target : CanvasItem, duration: float, amplitude: float):
 	var tween = create_tween().set_loops()
 	tween.set_trans(Tween.TRANS_SINE)

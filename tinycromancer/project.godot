@@ -34,7 +34,7 @@ window/stretch/mode="canvas_items"
 
 [gui]
 
-timers/tooltip_delay_sec=0.0
+timers/tooltip_delay_sec=0.75
 theme/custom="uid://dhulqkgly0xg5"
 
 [input]
