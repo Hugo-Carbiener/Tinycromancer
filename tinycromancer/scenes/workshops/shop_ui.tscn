@@ -1,21 +1,221 @@
-[gd_scene load_steps=2 format=3 uid="uid://c660gvwamqiuq"]
+[gd_scene load_steps=19 format=3 uid="uid://c660gvwamqiuq"]
 
-[ext_resource type="LabelSettings" uid="uid://cihjvaf0nbdvx" path="res://fonts/title.tres" id="1_hr8ac"]
+[ext_resource type="Script" uid="uid://byhknska1n5fb" path="res://scripts/ui/workshops-scene/shop-scene/ShopUI.gd" id="1_5jfen"]
+[ext_resource type="Texture2D" uid="uid://cjfxyyravvdyp" path="res://sprites/UI_inset.png" id="2_shyi7"]
+[ext_resource type="LabelSettings" uid="uid://cmwa08oev84t" path="res://fonts/in-inset-down.tres" id="3_f5hwq"]
+[ext_resource type="PackedScene" uid="uid://ba2gy4ycnut1o" path="res://scenes/ui-components/ritual_recipe_display.tscn" id="4_sgklw"]
+[ext_resource type="PackedScene" uid="uid://2hqdqq1gsv5b" path="res://scenes/ui-components/resource_cost.tscn" id="5_ox6o0"]
+[ext_resource type="Shader" uid="uid://nf41cjygsgiw" path="res://shaders/pentagram_filler.gdshader" id="6_vean6"]
+[ext_resource type="Texture2D" uid="uid://b1xxmgv4m50rn" path="res://sprites/UI_square.png" id="7_l1qjm"]
+[ext_resource type="LabelSettings" uid="uid://50lpvjiyplem" path="res://fonts/in-inset-up.tres" id="8_shwnq"]
+[ext_resource type="Texture2D" uid="uid://cq8bi5i3gtsqm" path="res://sprites/UI_vscroll-grabber.png" id="9_1nr1s"]
+[ext_resource type="Texture2D" uid="uid://dxfa2cthsmli7" path="res://sprites/UI_vscroll-grabber-highlighted.png" id="10_ju1ki"]
+[ext_resource type="Texture2D" uid="uid://bkbj8g5dbbl8m" path="res://sprites/UI_vscroll-grabber-clicked.png" id="11_0eve7"]
+[ext_resource type="Texture2D" uid="uid://bbwfdyssq51wr" path="res://sprites/UI_vscroll-track.png" id="12_ao2n7"]
 
-[node name="Shop" type="Control"]
-layout_mode = 3
-anchors_preset = 0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wljl"]
+shader = ExtResource("6_vean6")
+shader_parameter/pixel_size = 16.0
+shader_parameter/opacity_range = 0.87
+shader_parameter/color_a = Color(0.32, 0.14, 0.58, 1)
+shader_parameter/color_b = Color(0.88, 0.36, 0.82, 1)
+shader_parameter/speed = 1.0
+shader_parameter/scale = 5.0
+shader_parameter/swirl = 2.5
 
-[node name="Shop padding" type="MarginContainer" parent="."]
-layout_mode = 1
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vongs"]
+texture = ExtResource("9_1nr1s")
+texture_margin_left = 1.0
+texture_margin_top = 2.0
+texture_margin_right = 1.0
+texture_margin_bottom = 5.0
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24dqy"]
+texture = ExtResource("10_ju1ki")
+texture_margin_left = 1.0
+texture_margin_top = 2.0
+texture_margin_right = 1.0
+texture_margin_bottom = 5.0
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dv510"]
+texture = ExtResource("11_0eve7")
+texture_margin_left = 1.0
+texture_margin_top = 2.0
+texture_margin_right = 1.0
+texture_margin_bottom = 4.0
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_43x3y"]
+texture = ExtResource("12_ao2n7")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_78vo1"]
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_vongs")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_24dqy")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_dv510")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_43x3y")
+
+[node name="Shop" type="MarginContainer" node_paths=PackedStringArray("troop_table")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_5jfen")
+troop_table = NodePath("HBoxContainer/Troop area margin/Troop area padding/Troop area padding/Troop area container/ScrollContainer/Troop list container")
 
-[node name="Label" type="Label" parent="Shop padding"]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
-size_flags_horizontal = 4
-text = "THIS IS THE SHOP"
-label_settings = ExtResource("1_hr8ac")
+
+[node name="Shop content margin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer/Shop content margin"]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Top left padding" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 24
+
+[node name="Scroll list background inset" type="NinePatchRect" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding"]
+layout_mode = 2
+texture = ExtResource("2_shyi7")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Scroll shop container" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 16
+
+[node name="Scroll area content container" type="VBoxContainer" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title margin" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container"]
+layout_mode = 2
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Title margin"]
+layout_mode = 2
+text = "Rituals recipes on sale"
+label_settings = ExtResource("3_f5hwq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ritual recipe container" type="HBoxContainer" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Ritual recipe display" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Ritual recipe container" instance=ExtResource("4_sgklw")]
+layout_mode = 2
+
+[node name="Ritual recipe display2" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Ritual recipe container" instance=ExtResource("4_sgklw")]
+layout_mode = 2
+
+[node name="Ritual recipe display3" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Ritual recipe container" instance=ExtResource("4_sgklw")]
+layout_mode = 2
+
+[node name="Costs container" type="HBoxContainer" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Cost display" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Costs container" instance=ExtResource("5_ox6o0")]
+layout_mode = 2
+
+[node name="Cost display2" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Costs container" instance=ExtResource("5_ox6o0")]
+layout_mode = 2
+
+[node name="Cost display3" parent="HBoxContainer/Shop content margin/GridContainer/Top left padding/Scroll shop container/Scroll area content container/Costs container" instance=ExtResource("5_ox6o0")]
+layout_mode = 2
+
+[node name="Top right padding" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Shop content margin/GridContainer/Top right padding"]
+material = SubResource("ShaderMaterial_7wljl")
+layout_mode = 2
+texture = ExtResource("7_l1qjm")
+stretch_mode = 5
+
+[node name="Bottom left padding" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Bottom right padding" type="MarginContainer" parent="HBoxContainer/Shop content margin/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Troop area margin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Troop area background inset" type="NinePatchRect" parent="HBoxContainer/Troop area margin"]
+layout_mode = 2
+texture = ExtResource("2_shyi7")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Troop area padding" type="MarginContainer" parent="HBoxContainer/Troop area margin"]
+layout_mode = 2
+
+[node name="Troop area padding" type="MarginContainer" parent="HBoxContainer/Troop area margin/Troop area padding"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="Troop area container" type="VBoxContainer" parent="HBoxContainer/Troop area margin/Troop area padding/Troop area padding"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HBoxContainer/Troop area margin/Troop area padding/Troop area padding/Troop area container"]
+layout_mode = 2
+text = "Troops"
+label_settings = ExtResource("8_shwnq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/Troop area margin/Troop area padding/Troop area padding/Troop area container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_78vo1")
+
+[node name="Troop list container" type="VBoxContainer" parent="HBoxContainer/Troop area margin/Troop area padding/Troop area padding/Troop area container/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3

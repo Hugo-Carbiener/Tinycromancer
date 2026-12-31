@@ -1,0 +1,12 @@
+[gd_scene load_steps=5 format=3 uid="uid://br3tapy28cmm6"]
+
+[ext_resource type="Texture2D" uid="uid://cugf1jpj03vew" path="res://sprites/UI_minus-button.png" id="1_hit8m"]
+[ext_resource type="Texture2D" uid="uid://cndpeonfmkrbo" path="res://sprites/UI_minus-button-pressed.png" id="2_phpqf"]
+[ext_resource type="Texture2D" uid="uid://ryx3eqd2rjib" path="res://sprites/UI_minus-button-highlight.png" id="3_rfly2"]
+[ext_resource type="Script" uid="uid://dij5rtpuagwtk" path="res://scripts/ui/components/QuantityButton.gd" id="4_phpqf"]
+
+[node name="Minus button" type="TextureButton"]
+texture_normal = ExtResource("1_hit8m")
+texture_pressed = ExtResource("2_phpqf")
+texture_hover = ExtResource("3_rfly2")
+script = ExtResource("4_phpqf")

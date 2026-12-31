@@ -1,0 +1,12 @@
+[gd_scene load_steps=5 format=3 uid="uid://dl0g7en6ei4i2"]
+
+[ext_resource type="Texture2D" uid="uid://cyan4u7mwfsdx" path="res://sprites/UI_plus-button.png" id="1_f1ld4"]
+[ext_resource type="Texture2D" uid="uid://dm6jdpmq4rbef" path="res://sprites/UI_plus-button-pressed.png" id="2_8xred"]
+[ext_resource type="Texture2D" uid="uid://c7o7hyrd00l84" path="res://sprites/UI_plus-button-highlight.png" id="3_5vgl5"]
+[ext_resource type="Script" uid="uid://dij5rtpuagwtk" path="res://scripts/ui/components/QuantityButton.gd" id="4_8xred"]
+
+[node name="Plus button" type="TextureButton"]
+texture_normal = ExtResource("1_f1ld4")
+texture_pressed = ExtResource("2_8xred")
+texture_hover = ExtResource("3_5vgl5")
+script = ExtResource("4_8xred")

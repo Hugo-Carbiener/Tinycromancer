@@ -21,8 +21,11 @@ func setup(_ritual_recipe : RitualRecipe):
 	ritual_recipe = _ritual_recipe
 	init_signals()
 	init_sprites()
-	init_tooltip()
 	unselect()
+
+func with_tooltip() -> RitualRecipeDisplay:
+	init_tooltip()
+	return self
 
 func init_signals():
 	mouse_entered.connect(on_mouse_enter)
@@ -35,6 +38,7 @@ func init_sprites():
 
 func init_tooltip():
 	tooltip.preloaded_tooltip = RitualTooltip.create_ritual_tooltip(ritual_recipe)
+	tooltip.tooltip_text = "."
 
 func on_mouse_enter():
 	AnimationsUtils.animate_scale(self, scale, scale * Constants.DEFAULT_GROW_FACTOR, Constants.SHORT_TRANSITION_DURATION)

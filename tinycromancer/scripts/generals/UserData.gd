@@ -11,6 +11,8 @@ var troops : Dictionary[Array, int] = {
 }
 var ritual_recipes : Array[RitualRecipe]
 
+var ritual_recipes_on_sale : Dictionary[RitualRecipe, int]
+
 func _ready() -> void:
 	init_resources()
 	for i in range(15):

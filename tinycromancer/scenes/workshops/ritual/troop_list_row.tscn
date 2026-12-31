@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://b6d32t8r45uwt"]
+[gd_scene load_steps=18 format=3 uid="uid://b6d32t8r45uwt"]
 
 [ext_resource type="Script" uid="uid://cfhw0b53mcyh1" path="res://scripts/ui/workshops-scene/ritual-scene/TroopListRow.gd" id="1_csrfh"]
 [ext_resource type="Texture2D" uid="uid://d3ukmefo88e7t" path="res://sprites/UI_closed-indicator.png" id="1_lshko"]
@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://bkl56jqhe3j5j" path="res://sprites/UI_troop-gunner-icon.png" id="2_wqsx5"]
 [ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="3_0j8a1"]
 [ext_resource type="Texture2D" uid="uid://dwr47r2m27h6f" path="res://sprites/UI_blood-magic-icon-small.png" id="5_13bms"]
-[ext_resource type="Texture2D" uid="uid://ct8p4hsjcb5fq" path="res://sprites/UI_hierarchy-indicator.png" id="5_iy86o"]
 [ext_resource type="Texture2D" uid="uid://cgfw3rsyvuw3w" path="res://sprites/UI_dark-magic-icon-small.png" id="7_0j8a1"]
 [ext_resource type="Texture2D" uid="uid://cx1arad3756ur" path="res://sprites/UI_area-dim.png" id="7_jjo85"]
 [ext_resource type="FontVariation" uid="uid://cd5lfdvv756q4" path="res://fonts/font-files/dedicool_realigned.tres" id="7_wqsx5"]
 [ext_resource type="Texture2D" uid="uid://p2e74cbu4oou" path="res://sprites/UI_unholy-magic-icon-small.png" id="8_jjo85"]
+[ext_resource type="PackedScene" uid="uid://dl0g7en6ei4i2" path="res://scenes/ui-components/plus_button.tscn" id="11_1rak6"]
+[ext_resource type="PackedScene" uid="uid://br3tapy28cmm6" path="res://scenes/ui-components/minus_button.tscn" id="12_f8hd7"]
 [ext_resource type="Texture2D" uid="uid://c4wppv3plau82" path="res://sprites/UI_rounded-square.png" id="13_ovqfb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0j8a1"]
@@ -56,11 +57,10 @@ stacked_shadow_2/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 stacked_shadow_3/offset = Vector2(0, -1)
 stacked_shadow_3/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 
-[node name="Troop list row" type="MarginContainer" node_paths=PackedStringArray("troop_count_container", "troop_icon", "troop_amount", "highlight_texture", "opened_indicator", "closed_indicator", "button", "collasped_area_container", "blood_count_label", "dark_count_label", "unholy_count_label")]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 32.0
-grow_horizontal = 2
+[node name="Troop list row" type="MarginContainer" node_paths=PackedStringArray("troop_count_container", "troop_icon", "troop_amount", "highlight_texture", "opened_indicator", "closed_indicator", "button", "collasped_area_container", "blood_count_label", "dark_count_label", "unholy_count_label", "quantity_buttons")]
+custom_minimum_size = Vector2(72, 0)
+offset_right = 52.0
+offset_bottom = 60.0
 theme_override_constants/margin_right = 2
 script = ExtResource("1_csrfh")
 troop_count_container = NodePath("Content container/Troop list row header padding/Troop count container")
@@ -69,11 +69,12 @@ troop_amount = NodePath("Content container/Troop list row header padding/Troop c
 highlight_texture = NodePath("Highlight texture")
 opened_indicator = NodePath("Content container/Troop list row header padding/Indicator container/Opened indicator")
 closed_indicator = NodePath("Content container/Troop list row header padding/Indicator container/Closed indicator")
-button = NodePath("Button")
+button = NodePath("Content container/Troop list row header padding/Button")
 collasped_area_container = NodePath("Content container/Troop list row collapse padding")
 blood_count_label = NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Blood count container/Blood count")
 dark_count_label = NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Dark count container/Dark count")
 unholy_count_label = NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Unholy count container/Unholy count")
+quantity_buttons = [NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers/Plus button"), NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers/Minus button"), NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers/Plus button"), NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers/Minus button"), NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers/Plus button"), NodePath("Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers/Minus button")]
 
 [node name="Content container" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -87,6 +88,11 @@ script = ExtResource("1_csrfh")
 troop_count_container = NodePath("Troop count container")
 opened_indicator = NodePath("Indicator container/Opened indicator")
 closed_indicator = NodePath("Indicator container/Closed indicator")
+
+[node name="Button" type="TextureButton" parent="Content container/Troop list row header padding"]
+z_index = 1
+layout_mode = 2
+mouse_filter = 1
 
 [node name="Background" type="NinePatchRect" parent="Content container/Troop list row header padding"]
 layout_mode = 2
@@ -137,7 +143,7 @@ stretch_mode = 3
 
 [node name="Troop list row collapse padding" type="Control" parent="Content container"]
 clip_contents = true
-custom_minimum_size = Vector2(50, 44)
+custom_minimum_size = Vector2(0, 40.46)
 layout_mode = 2
 script = ExtResource("1_csrfh")
 
@@ -155,26 +161,29 @@ patch_margin_right = 2
 patch_margin_bottom = 2
 
 [node name="Detail padding" type="MarginContainer" parent="Content container/Troop list row collapse padding"]
-layout_mode = 0
-offset_right = 43.0
-offset_bottom = 44.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding"]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Hierarchy indicator" type="TextureRect" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("5_iy86o")
-stretch_mode = 2
-
 [node name="VBoxContainer" type="VBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
 
 [node name="Blood count margin" type="MarginContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="Blood count container" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin"]
@@ -193,7 +202,22 @@ text = "x99"
 label_settings = SubResource("LabelSettings_0j8a1")
 vertical_alignment = 1
 
+[node name="Button containers" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 2
+
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("11_1rak6")]
+visible = false
+layout_mode = 2
+
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("12_f8hd7")]
+visible = false
+layout_mode = 2
+action = 1
+
 [node name="Dark count margin" type="MarginContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="Dark count container" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin"]
@@ -213,9 +237,24 @@ text = "x99"
 label_settings = SubResource("LabelSettings_ovqfb")
 vertical_alignment = 1
 
-[node name="Unholy count margin" type="MarginContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer"]
+[node name="Button containers" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin"]
 layout_mode = 2
-theme_override_constants/margin_bottom = 4
+size_flags_horizontal = 8
+theme_override_constants/separation = 2
+
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("11_1rak6")]
+visible = false
+layout_mode = 2
+
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("12_f8hd7")]
+visible = false
+layout_mode = 2
+action = 1
+magic = 2
+
+[node name="Unholy count margin" type="MarginContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="Unholy count container" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin"]
 layout_mode = 2
@@ -234,6 +273,22 @@ text = "x99"
 label_settings = SubResource("LabelSettings_2oplc")
 vertical_alignment = 1
 
+[node name="Button containers" type="HBoxContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 2
+
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("11_1rak6")]
+visible = false
+layout_mode = 2
+magic = 2
+
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("12_f8hd7")]
+visible = false
+layout_mode = 2
+action = 1
+magic = 2
+
 [node name="Highlight texture" type="NinePatchRect" parent="."]
 visible = false
 modulate = Color(1, 1, 1, 0.078431375)
@@ -244,8 +299,3 @@ patch_margin_left = 1
 patch_margin_top = 1
 patch_margin_right = 1
 patch_margin_bottom = 1
-
-[node name="Button" type="TextureButton" parent="."]
-z_index = 1
-layout_mode = 2
-mouse_filter = 1

@@ -13,6 +13,8 @@ signal ritual_consumed
 # button signals
 signal next_level_clicked
 signal shop_clicked
+signal troop_plus_clicked
+signal troop_minus_clicked
 
 # ui signals
 signal resource_amount_updated

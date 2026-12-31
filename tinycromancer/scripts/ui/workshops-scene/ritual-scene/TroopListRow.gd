@@ -14,16 +14,20 @@ const troop_list_row_scene : PackedScene = preload("res://scenes/workshops/ritua
 @export var blood_count_label : Label
 @export var dark_count_label : Label
 @export var unholy_count_label : Label
+@export var quantity_buttons : Array[QuantityButton]
+
+var troop_type : TroopFactory.TROOPS
 
 var is_opened = false
 var opened_minimum_size : Vector2
 
-static func create_troop_list_row(troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amount_dark : int, troop_amount_unholy : int) -> TroopListRow:
+static func create_troop_list_row(_troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amount_dark : int, troop_amount_unholy : int) -> TroopListRow:
 	var list_row = troop_list_row_scene.instantiate()
-	list_row.setup(troop_type, troop_amount_blood, troop_amount_dark, troop_amount_unholy)
+	list_row.setup(_troop_type, troop_amount_blood, troop_amount_dark, troop_amount_unholy)
 	return list_row
 
-func setup(troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amount_dark : int, troop_amount_unholy : int):
+func setup(_troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amount_dark : int, troop_amount_unholy : int):
+	troop_type = _troop_type
 	opened_indicator.visible = false
 	closed_indicator.visible = true
 	button.pressed.connect(toggle)
@@ -38,6 +42,12 @@ func setup(troop_type : TroopFactory.TROOPS, troop_amount_blood : int, troop_amo
 	opened_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size = collasped_area_container.get_combined_minimum_size()
 	collasped_area_container.custom_minimum_size.y = 0.
+
+func with_quantity_buttons() -> TroopListRow:
+	for qty_button in quantity_buttons:
+		qty_button.visible = true
+		qty_button.troop_type = troop_type
+	return self
 
 func toggle():
 	is_opened = !is_opened

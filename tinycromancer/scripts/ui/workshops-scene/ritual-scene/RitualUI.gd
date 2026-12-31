@@ -28,7 +28,6 @@ const RITUAL_PER_PAGE = 3
 @export var canvas_modulate : CanvasModulate
 @export var candles : Array[Candle]
 
-var selection_transition_in_progress = false
 var selected_ritual_recipe : RitualRecipeDisplay
 var page_indicators : Array[PageIndicator]
 var current_page : int
@@ -137,9 +136,6 @@ func reset_ritual_recipes():
 		ritual_recipe_container.remove_child(ritual_recipe)
 
 func on_ritual_recipe_clicked(recipe : RitualRecipeDisplay):
-	if selection_transition_in_progress: return
-	
-	selection_transition_in_progress = true
 	if selected_ritual_recipe == null:
 		await select_ritual_recipe(recipe)
 	else:
@@ -147,7 +143,6 @@ func on_ritual_recipe_clicked(recipe : RitualRecipeDisplay):
 			await unselect_ritual_recipe()
 		else:
 			await reselect_ritual_recipe(recipe)
-	selection_transition_in_progress = false
 
 func select_ritual_recipe(recipe : RitualRecipeDisplay):
 	no_recipe_selected_area.visible = false
@@ -212,8 +207,8 @@ func reselect_ritual_recipe(recipe : RitualRecipeDisplay):
 	troop_detail_troop_icon.modulate.a = 0
 	troop_detail_magic_icon.modulate.a = 0
 	troop_detail_uses_container.modulate.a = 0
-	await AnimationsUtils.fade(troop_detail_troop_icon, 1., selection_transition_duration/3.)
-	await AnimationsUtils.fade(troop_detail_magic_icon, 1., selection_transition_duration/3.)
+	AnimationsUtils.fade(troop_detail_troop_icon, 1., selection_transition_duration/3.)
+	AnimationsUtils.fade(troop_detail_magic_icon, 1., selection_transition_duration/3.)
 	await AnimationsUtils.fade(troop_detail_uses_container, 1., selection_transition_duration/3.)
 
 func toggle_candles(transition_duration :float):
