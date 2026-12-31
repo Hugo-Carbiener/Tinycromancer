@@ -57,6 +57,9 @@ func get_ally_troops() -> Dictionary[Array, int]:
 func get_alive_opponents(faction : FACTIONS) -> Array[Troop]:
 	return alive_enemies if faction == FACTIONS.ALLIES else alive_allies
 
+func get_alive_troop_from_faction(faction : FACTIONS) -> Array[Troop]:
+	return alive_allies if faction == FACTIONS.ALLIES else alive_enemies
+
 func on_troop_death(troop : Troop):
 	match (troop.faction):
 		FACTIONS.ALLIES: alive_allies.erase(troop)
@@ -86,21 +89,21 @@ func execute_troop_actions(delta: float):
 		if ally_troops.size() > i:
 			var current_troop = ally_troops[i]
 			
-			current_troop.current_state.process(delta,current_troop.target)
+			current_troop.current_state.process(delta,current_troop.target_module.target)
 		if enemy_troops.size() > i:
 			var current_troop = enemy_troops[i]
 
-			current_troop.current_state.process(delta,current_troop.target)
+			current_troop.current_state.process(delta,current_troop.target_module.target)
 
 func check_troop_targets():
 	var max_troop_amount = max(ally_troops.size(), enemy_troops.size())
 	for i in range(max_troop_amount):
 		if ally_troops.size() > i:
 			if !ally_troops[i].is_marked_as_dead():
-				ally_troops[i].check_target()
+				ally_troops[i].target_module.check_target()
 		if enemy_troops.size() > i:
 			if !enemy_troops[i].is_marked_as_dead():
-				enemy_troops[i].check_target()
+				enemy_troops[i].target_module.check_target()
 
 func check_troop_states():
 	var max_troop_amount = max(ally_troops.size(), enemy_troops.size())
