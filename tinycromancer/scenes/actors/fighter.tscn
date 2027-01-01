@@ -1,109 +1,109 @@
 [gd_scene load_steps=36 format=3 uid="uid://pwbbiwor0jd8"]
 
-[ext_resource type="Script" uid="uid://bbgwe3ab56xsc" path="res://scripts/troop/Troop.gd" id="1_k10xu"]
-[ext_resource type="Texture2D" uid="uid://8yoh1bs34ymi" path="res://sprites/UI_troop-base-icon.png" id="2_h1jwv"]
-[ext_resource type="Texture2D" uid="uid://dtkvcjf0eijw8" path="res://sprites/assets_death.png" id="2_khboo"]
-[ext_resource type="Texture2D" uid="uid://c8p6spko4lhpl" path="res://sprites/assets_hit.png" id="3_0u52p"]
-[ext_resource type="Script" uid="uid://ci62kk8hja3u5" path="res://scripts/troop/AnimationModule.gd" id="3_2lkha"]
-[ext_resource type="Script" uid="uid://d32el1d16ipa2" path="res://scripts/troop/CombatModule.gd" id="3_6ngdk"]
-[ext_resource type="Texture2D" uid="uid://bjsnk6i1rqmcw" path="res://sprites/assets_idle.png" id="4_goe17"]
-[ext_resource type="Script" uid="uid://cfv33gebg2a7j" path="res://scripts/troop/MovementModule.gd" id="4_ublrq"]
-[ext_resource type="Texture2D" uid="uid://3xxvh3iy6c2k" path="res://sprites/assets_walk.png" id="5_l6a4b"]
+[ext_resource type="Script" uid="uid://bbgwe3ab56xsc" path="res://scripts/troop/Troop.gd" id="1_w72b3"]
+[ext_resource type="Texture2D" uid="uid://8yoh1bs34ymi" path="res://sprites/UI_troop-base-icon.png" id="2_lvyqs"]
+[ext_resource type="Texture2D" uid="uid://dtkvcjf0eijw8" path="res://sprites/assets_death.png" id="3_cvvgc"]
+[ext_resource type="Texture2D" uid="uid://c8p6spko4lhpl" path="res://sprites/assets_hit.png" id="4_nxqyr"]
+[ext_resource type="Texture2D" uid="uid://bjsnk6i1rqmcw" path="res://sprites/assets_idle.png" id="5_x2ucl"]
+[ext_resource type="Texture2D" uid="uid://3xxvh3iy6c2k" path="res://sprites/assets_walk.png" id="6_jh5ch"]
+[ext_resource type="Script" uid="uid://ci62kk8hja3u5" path="res://scripts/troop/AnimationModule.gd" id="7_lovwh"]
+[ext_resource type="Script" uid="uid://d32el1d16ipa2" path="res://scripts/troop/CombatModule.gd" id="8_782ou"]
+[ext_resource type="Script" uid="uid://cfv33gebg2a7j" path="res://scripts/troop/MovementModule.gd" id="9_i1eu4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vv70"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lbgjv"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5sgjk"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f8peh"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71qi4"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlc0a"]
-atlas = ExtResource("2_khboo")
+atlas = ExtResource("3_cvvgc")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_etd40"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ccyx"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hetui"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mxjbc"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dgycn"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_51res"]
-atlas = ExtResource("3_0u52p")
+atlas = ExtResource("4_nxqyr")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0tjly"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b2by0"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3qhop"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vd2ay"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8206y"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oxcjb"]
-atlas = ExtResource("4_goe17")
+atlas = ExtResource("5_x2ucl")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_htfwf"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ecbv0"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_57ek4"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vlp0t"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oegnm"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tdval"]
-atlas = ExtResource("5_l6a4b")
+atlas = ExtResource("6_jh5ch")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2lkha"]
@@ -204,21 +204,21 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ublrq"]
 radius = 4.0
 
-[node name="Troop" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module")]
-script = ExtResource("1_k10xu")
+[node name="Fighter" type="CharacterBody2D" node_paths=PackedStringArray("combat_module", "movement_module", "animation_module")]
+script = ExtResource("1_w72b3")
 combat_module = NodePath("CombatModule")
 movement_module = NodePath("MovementModule")
 animation_module = NodePath("Animated sprite")
-icon = ExtResource("2_h1jwv")
+icon = ExtResource("2_lvyqs")
 
 [node name="Animated sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_2lkha")
 animation = &"idle"
 offset = Vector2(0, -12)
-script = ExtResource("3_2lkha")
+script = ExtResource("7_lovwh")
 
 [node name="CombatModule" type="Node2D" parent="."]
-script = ExtResource("3_6ngdk")
+script = ExtResource("8_782ou")
 max_health = 20
 attack_cooldown_duration = 1.0
 attack_damage = 5
@@ -226,7 +226,7 @@ attack_range = 11
 metadata/_custom_type_script = "uid://d32el1d16ipa2"
 
 [node name="MovementModule" type="Node2D" parent="." node_paths=PackedStringArray("navigation_agent", "collision_shape")]
-script = ExtResource("4_ublrq")
+script = ExtResource("9_i1eu4")
 movement_speed = 1000
 navigation_agent = NodePath("../NavigationAgent2D")
 collision_shape = NodePath("../CollisionShape2D")

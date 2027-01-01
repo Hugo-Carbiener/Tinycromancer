@@ -14,7 +14,6 @@ static func create_resource_display(_target_resource : ResourceManager.Resources
 func setup_resource(_target_resource : ResourceManager.Resources):
 	target_resource = _target_resource
 	resource_icon.texture = ResourceManager.resource_icons[target_resource]
-	resource_icon.pivot_offset = resource_icon.size/2
 	SignalBus.resource_amount_updated.connect(dispatch_currency)
 	update_resource()
 
@@ -28,4 +27,3 @@ func dispatch_currency(resource : ResourceManager.Resources, from : int, to : in
 		func(x): resource_amount_label.text = str(x),
 		from,
 		to)
-	AnimationsUtils.bounce(resource_icon, 1.5)

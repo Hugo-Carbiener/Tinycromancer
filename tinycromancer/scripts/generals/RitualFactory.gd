@@ -24,6 +24,12 @@ var icons : Dictionary[MAGICS, Texture2D] = {
 	MAGICS.UNHOLY : preload("res://sprites/UI_unholy-magic-icon.png"),
 }
 
+var small_icons : Dictionary[MAGICS, Texture2D] = {
+	MAGICS.BLOOD : preload("res://sprites/UI_blood-magic-icon-small.png"),
+	MAGICS.DARK : preload("res://sprites/UI_dark-magic-icon-small.png"),
+	MAGICS.UNHOLY : preload("res://sprites/UI_unholy-magic-icon-small.png"),
+}
+
 func get_random_magic_type() -> MAGICS:
 	return MAGICS.values()[randi() % MAGICS.values().size()]
 

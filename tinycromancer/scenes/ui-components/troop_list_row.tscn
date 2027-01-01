@@ -1,22 +1,22 @@
 [gd_scene load_steps=18 format=3 uid="uid://b6d32t8r45uwt"]
 
-[ext_resource type="Script" uid="uid://cfhw0b53mcyh1" path="res://scripts/ui/workshops-scene/ritual-scene/TroopListRow.gd" id="1_csrfh"]
-[ext_resource type="Texture2D" uid="uid://d3ukmefo88e7t" path="res://sprites/UI_closed-indicator.png" id="1_lshko"]
-[ext_resource type="Texture2D" uid="uid://dtn4f5ts2qna2" path="res://sprites/UI_area-1.png" id="2_0j8a1"]
-[ext_resource type="Texture2D" uid="uid://cetw22suv34h6" path="res://sprites/UI_opened-indicator.png" id="2_csrfh"]
-[ext_resource type="Texture2D" uid="uid://bkl56jqhe3j5j" path="res://sprites/UI_troop-gunner-icon.png" id="2_wqsx5"]
-[ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="3_0j8a1"]
-[ext_resource type="Texture2D" uid="uid://dwr47r2m27h6f" path="res://sprites/UI_blood-magic-icon-small.png" id="5_13bms"]
-[ext_resource type="Texture2D" uid="uid://cgfw3rsyvuw3w" path="res://sprites/UI_dark-magic-icon-small.png" id="7_0j8a1"]
-[ext_resource type="Texture2D" uid="uid://cx1arad3756ur" path="res://sprites/UI_area-dim.png" id="7_jjo85"]
-[ext_resource type="FontVariation" uid="uid://cd5lfdvv756q4" path="res://fonts/font-files/dedicool_realigned.tres" id="7_wqsx5"]
-[ext_resource type="Texture2D" uid="uid://p2e74cbu4oou" path="res://sprites/UI_unholy-magic-icon-small.png" id="8_jjo85"]
-[ext_resource type="PackedScene" uid="uid://dl0g7en6ei4i2" path="res://scenes/ui-components/plus_button.tscn" id="11_1rak6"]
-[ext_resource type="PackedScene" uid="uid://br3tapy28cmm6" path="res://scenes/ui-components/minus_button.tscn" id="12_f8hd7"]
-[ext_resource type="Texture2D" uid="uid://c4wppv3plau82" path="res://sprites/UI_rounded-square.png" id="13_ovqfb"]
+[ext_resource type="Script" uid="uid://cfhw0b53mcyh1" path="res://scripts/ui/components/TroopListRow.gd" id="1_avi0g"]
+[ext_resource type="Texture2D" uid="uid://dtn4f5ts2qna2" path="res://sprites/UI_area-1.png" id="2_6ltl1"]
+[ext_resource type="Texture2D" uid="uid://bkl56jqhe3j5j" path="res://sprites/UI_troop-gunner-icon.png" id="3_401tq"]
+[ext_resource type="LabelSettings" uid="uid://iv4116vilm50" path="res://fonts/default.tres" id="4_e8687"]
+[ext_resource type="Texture2D" uid="uid://d3ukmefo88e7t" path="res://sprites/UI_closed-indicator.png" id="5_y35tx"]
+[ext_resource type="Texture2D" uid="uid://cetw22suv34h6" path="res://sprites/UI_opened-indicator.png" id="6_5gwvl"]
+[ext_resource type="Texture2D" uid="uid://cx1arad3756ur" path="res://sprites/UI_area-dim.png" id="7_6pq3j"]
+[ext_resource type="Texture2D" uid="uid://dwr47r2m27h6f" path="res://sprites/UI_blood-magic-icon-small.png" id="8_bltu8"]
+[ext_resource type="FontVariation" uid="uid://cd5lfdvv756q4" path="res://fonts/font-files/dedicool_realigned.tres" id="9_ykq3k"]
+[ext_resource type="PackedScene" uid="uid://dl0g7en6ei4i2" path="res://scenes/ui-components/plus_button.tscn" id="10_4827e"]
+[ext_resource type="PackedScene" uid="uid://br3tapy28cmm6" path="res://scenes/ui-components/minus_button.tscn" id="11_kwrtw"]
+[ext_resource type="Texture2D" uid="uid://cgfw3rsyvuw3w" path="res://sprites/UI_dark-magic-icon-small.png" id="12_02hrt"]
+[ext_resource type="Texture2D" uid="uid://p2e74cbu4oou" path="res://sprites/UI_unholy-magic-icon-small.png" id="13_hum6r"]
+[ext_resource type="Texture2D" uid="uid://c4wppv3plau82" path="res://sprites/UI_rounded-square.png" id="14_sbr3u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0j8a1"]
-font = ExtResource("7_wqsx5")
+font = ExtResource("9_ykq3k")
 font_size = 8
 font_color = Color(0.54901963, 0.22352941, 0.25490198, 1)
 stacked_shadow_count = 4
@@ -30,7 +30,7 @@ stacked_shadow_3/offset = Vector2(0, -1)
 stacked_shadow_3/color = Color(0.12156863, 0.16078432, 0.18039216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ovqfb"]
-font = ExtResource("7_wqsx5")
+font = ExtResource("9_ykq3k")
 font_size = 8
 font_color = Color(0.13725491, 0.12941177, 0.30588236, 1)
 stacked_shadow_count = 4
@@ -44,7 +44,7 @@ stacked_shadow_3/offset = Vector2(0, -1)
 stacked_shadow_3/color = Color(0.02745098, 0.047058824, 0.05490196, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2oplc"]
-font = ExtResource("7_wqsx5")
+font = ExtResource("9_ykq3k")
 font_size = 8
 font_color = Color(0.40392157, 0.72156864, 0.627451, 1)
 stacked_shadow_count = 4
@@ -62,7 +62,7 @@ custom_minimum_size = Vector2(72, 0)
 offset_right = 52.0
 offset_bottom = 60.0
 theme_override_constants/margin_right = 2
-script = ExtResource("1_csrfh")
+script = ExtResource("1_avi0g")
 troop_count_container = NodePath("Content container/Troop list row header padding/Troop count container")
 troop_icon = NodePath("Content container/Troop list row header padding/Troop count container/HBoxContainer/Troop icon")
 troop_amount = NodePath("Content container/Troop list row header padding/Troop count container/HBoxContainer/Troop amount")
@@ -84,7 +84,7 @@ theme_override_constants/separation = -2
 [node name="Troop list row header padding" type="MarginContainer" parent="Content container" node_paths=PackedStringArray("troop_count_container", "opened_indicator", "closed_indicator")]
 z_index = 1
 layout_mode = 2
-script = ExtResource("1_csrfh")
+script = ExtResource("1_avi0g")
 troop_count_container = NodePath("Troop count container")
 opened_indicator = NodePath("Indicator container/Opened indicator")
 closed_indicator = NodePath("Indicator container/Closed indicator")
@@ -96,7 +96,7 @@ mouse_filter = 1
 
 [node name="Background" type="NinePatchRect" parent="Content container/Troop list row header padding"]
 layout_mode = 2
-texture = ExtResource("2_0j8a1")
+texture = ExtResource("2_6ltl1")
 patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
@@ -105,6 +105,8 @@ patch_margin_bottom = 2
 [node name="Troop count container" type="MarginContainer" parent="Content container/Troop list row header padding"]
 layout_mode = 2
 size_flags_horizontal = 0
+mouse_filter = 2
+mouse_behavior_recursive = 1
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_bottom = 4
@@ -115,37 +117,39 @@ theme_override_constants/separation = 0
 
 [node name="Troop icon" type="TextureRect" parent="Content container/Troop list row header padding/Troop count container/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("2_wqsx5")
+texture = ExtResource("3_401tq")
 stretch_mode = 3
 
 [node name="Troop amount" type="Label" parent="Content container/Troop list row header padding/Troop count container/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 1
 text = "x99"
-label_settings = ExtResource("3_0j8a1")
+label_settings = ExtResource("4_e8687")
 vertical_alignment = 2
 
 [node name="Indicator container" type="MarginContainer" parent="Content container/Troop list row header padding"]
 layout_mode = 2
 size_flags_horizontal = 8
+mouse_filter = 2
+mouse_behavior_recursive = 1
 theme_override_constants/margin_right = 4
 
 [node name="Closed indicator" type="TextureRect" parent="Content container/Troop list row header padding/Indicator container"]
 layout_mode = 2
-texture = ExtResource("1_lshko")
+texture = ExtResource("5_y35tx")
 stretch_mode = 3
 
 [node name="Opened indicator" type="TextureRect" parent="Content container/Troop list row header padding/Indicator container"]
 visible = false
 layout_mode = 2
-texture = ExtResource("2_csrfh")
+texture = ExtResource("6_5gwvl")
 stretch_mode = 3
 
 [node name="Troop list row collapse padding" type="Control" parent="Content container"]
 clip_contents = true
 custom_minimum_size = Vector2(0, 40.46)
 layout_mode = 2
-script = ExtResource("1_csrfh")
+script = ExtResource("1_avi0g")
 
 [node name="Background" type="NinePatchRect" parent="Content container/Troop list row collapse padding"]
 layout_mode = 1
@@ -154,7 +158,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("7_jjo85")
+texture = ExtResource("7_6pq3j")
 patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
@@ -192,7 +196,7 @@ theme_override_constants/separation = 0
 
 [node name="Blood icon" type="TextureRect" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Blood count container"]
 layout_mode = 2
-texture = ExtResource("5_13bms")
+texture = ExtResource("8_bltu8")
 stretch_mode = 3
 
 [node name="Blood count" type="Label" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Blood count container"]
@@ -207,11 +211,11 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 2
 
-[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("11_1rak6")]
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("10_4827e")]
 visible = false
 layout_mode = 2
 
-[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("12_f8hd7")]
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Blood count margin/Button containers" instance=ExtResource("11_kwrtw")]
 visible = false
 layout_mode = 2
 action = 1
@@ -227,7 +231,7 @@ theme_override_constants/separation = 1
 [node name="Dark icon" type="TextureRect" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Dark count container"]
 layout_mode = 2
 size_flags_vertical = 9
-texture = ExtResource("7_0j8a1")
+texture = ExtResource("12_02hrt")
 stretch_mode = 3
 
 [node name="Dark count" type="Label" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Dark count container"]
@@ -242,15 +246,16 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 2
 
-[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("11_1rak6")]
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("10_4827e")]
 visible = false
 layout_mode = 2
+magic = 1
 
-[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("12_f8hd7")]
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Dark count margin/Button containers" instance=ExtResource("11_kwrtw")]
 visible = false
 layout_mode = 2
 action = 1
-magic = 2
+magic = 1
 
 [node name="Unholy count margin" type="MarginContainer" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 10)
@@ -263,7 +268,7 @@ theme_override_constants/separation = 1
 [node name="Unholy icon" type="TextureRect" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Unholy count container"]
 layout_mode = 2
 size_flags_vertical = 9
-texture = ExtResource("8_jjo85")
+texture = ExtResource("13_hum6r")
 stretch_mode = 3
 
 [node name="Unholy count" type="Label" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Unholy count container"]
@@ -278,12 +283,12 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 2
 
-[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("11_1rak6")]
+[node name="Plus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("10_4827e")]
 visible = false
 layout_mode = 2
 magic = 2
 
-[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("12_f8hd7")]
+[node name="Minus button" parent="Content container/Troop list row collapse padding/Detail padding/HBoxContainer/VBoxContainer/Unholy count margin/Button containers" instance=ExtResource("11_kwrtw")]
 visible = false
 layout_mode = 2
 action = 1
@@ -294,7 +299,7 @@ visible = false
 modulate = Color(1, 1, 1, 0.078431375)
 z_index = 2
 layout_mode = 2
-texture = ExtResource("13_ovqfb")
+texture = ExtResource("14_sbr3u")
 patch_margin_left = 1
 patch_margin_top = 1
 patch_margin_right = 1

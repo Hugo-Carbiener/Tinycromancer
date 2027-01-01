@@ -23,10 +23,10 @@ func init_resources():
 	for resource in ResourceManager.Resources.values():
 		resources.set(resource, 1000)
 
-func spend_resources(resource : ResourceManager.Resources, amount : int):
-	var new_resource_amount = resources[resource] - amount
+func update_resources(resource : ResourceManager.Resources, amount : int):
+	var new_resource_amount = resources[resource] + amount
 	SignalBus.resource_amount_updated.emit(resource, resources[resource], new_resource_amount)
-	resources[resource] -= amount
+	resources[resource] += amount
 
 func get_troop_amount(troop_type : TroopFactory.TROOPS, magic : RitualFactory.MAGICS) -> int:
 	var key = [troop_type, magic]

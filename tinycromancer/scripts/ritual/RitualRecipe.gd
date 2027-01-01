@@ -26,7 +26,7 @@ func execute() -> bool:
 	if not can_be_started(): return false
 	
 	for resource in resource_cost.keys():
-		UserData.spend_resources(resource, resource_cost[resource])
+		UserData.update_resources(resource, -1 * resource_cost[resource])
 		
 	var troop = TroopFactory.create_troop(troop_type, CombatManager.FACTIONS.ALLIES, magic_type)
 	UserData.add_troop(troop)

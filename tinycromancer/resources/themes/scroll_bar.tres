@@ -1,0 +1,87 @@
+[gd_resource type="Theme" load_steps=13 format=3 uid="uid://cn6vge30xwkfo"]
+
+[ext_resource type="Texture2D" uid="uid://cq8bi5i3gtsqm" path="res://sprites/UI_vscroll-grabber.png" id="1_0iurx"]
+[ext_resource type="Texture2D" uid="uid://dxfa2cthsmli7" path="res://sprites/UI_vscroll-grabber-highlighted.png" id="2_rglfg"]
+[ext_resource type="Texture2D" uid="uid://bkbj8g5dbbl8m" path="res://sprites/UI_vscroll-grabber-clicked.png" id="3_a4os1"]
+[ext_resource type="Texture2D" uid="uid://bbwfdyssq51wr" path="res://sprites/UI_vscroll-track.png" id="4_ewdxh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0iurx"]
+texture = ExtResource("1_0iurx")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 4.0
+expand_margin_top = 3.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rglfg"]
+texture = ExtResource("2_rglfg")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 4.0
+expand_margin_top = 3.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a4os1"]
+texture = ExtResource("3_a4os1")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 4.0
+expand_margin_top = 3.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ewdxh"]
+texture = ExtResource("4_ewdxh")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ows3e"]
+texture = ExtResource("1_0iurx")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16heq"]
+texture = ExtResource("2_rglfg")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cs8ly"]
+texture = ExtResource("3_a4os1")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_top = 3.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xu3gx"]
+texture = ExtResource("4_ewdxh")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+
+[resource]
+HScrollBar/styles/grabber = SubResource("StyleBoxTexture_0iurx")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_rglfg")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_a4os1")
+HScrollBar/styles/scroll = SubResource("StyleBoxTexture_ewdxh")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_ows3e")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_16heq")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_cs8ly")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_xu3gx")

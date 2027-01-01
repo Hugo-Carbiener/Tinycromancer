@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk7uqs5y3m7xx"
-path="res://.godot/imported/winner.png-54ab3cda37cf31d7f2e8d46edd669dfc.ctex"
+uid="uid://dwpm5x28ygcvy"
+path="res://.godot/imported/UI_troop-bombardier-icon.png-72799186f1569406dd4552da0ef204de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/winner.png"
-dest_files=["res://.godot/imported/winner.png-54ab3cda37cf31d7f2e8d46edd669dfc.ctex"]
+source_file="res://sprites/UI_troop-bombardier-icon.png"
+dest_files=["res://.godot/imported/UI_troop-bombardier-icon.png-72799186f1569406dd4552da0ef204de.ctex"]
 
 [params]
 

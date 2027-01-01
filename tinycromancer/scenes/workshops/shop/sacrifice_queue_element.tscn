@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3 uid="uid://capuvln1x1n8b"]
+
+[ext_resource type="Script" uid="uid://bw7mu6j2ux0dg" path="res://scripts/ui/workshops-scene/shop-scene/SacrificeQueueElement.gd" id="1_6oj2y"]
+[ext_resource type="Texture2D" uid="uid://cjfxyyravvdyp" path="res://sprites/UI_inset.png" id="2_gk22b"]
+[ext_resource type="Texture2D" uid="uid://dwpm5x28ygcvy" path="res://sprites/UI_troop-bombardier-icon.png" id="3_76i6t"]
+[ext_resource type="Texture2D" uid="uid://c4wppv3plau82" path="res://sprites/UI_rounded-square.png" id="4_88lbu"]
+[ext_resource type="Texture2D" uid="uid://dwr47r2m27h6f" path="res://sprites/UI_blood-magic-icon-small.png" id="5_btbba"]
+[ext_resource type="FontFile" uid="uid://5w65m1td5gt" path="res://fonts/font-files/Tiny5-Regular.ttf" id="6_op10x"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l0on7"]
+font = ExtResource("6_op10x")
+font_size = 8
+font_color = Color(0.9529412, 0.7294118, 1, 1)
+shadow_size = 0
+shadow_color = Color(0.19607843, 0.16078432, 0.2784314, 1)
+shadow_offset = Vector2(0, 1)
+stacked_outline_count = 1
+
+[node name="Sacrifice queue element" type="MarginContainer" node_paths=PackedStringArray("troop_icon", "magic_icon", "troop_amount")]
+script = ExtResource("1_6oj2y")
+troop_icon = NodePath("Content padding/Troop icon padding/Troop icon")
+magic_icon = NodePath("Content padding/Magic container/Magic icon")
+troop_amount = NodePath("Content padding/Amount container/Amount")
+
+[node name="Background" type="NinePatchRect" parent="."]
+layout_mode = 2
+texture = ExtResource("2_gk22b")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Content padding" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Troop icon padding" type="MarginContainer" parent="Content padding"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Troop icon" type="TextureRect" parent="Content padding/Troop icon padding"]
+layout_mode = 2
+texture = ExtResource("3_76i6t")
+
+[node name="Magic container" type="MarginContainer" parent="Content padding"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Magic icon background" type="TextureRect" parent="Content padding/Magic container"]
+modulate = Color(0.23137255, 0.19215687, 0.3647059, 1)
+layout_mode = 2
+texture = ExtResource("4_88lbu")
+expand_mode = 1
+
+[node name="Magic icon" type="TextureRect" parent="Content padding/Magic container"]
+layout_mode = 2
+texture = ExtResource("5_btbba")
+stretch_mode = 3
+
+[node name="Amount container" type="MarginContainer" parent="Content padding"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Amount" type="Label" parent="Content padding/Amount container"]
+layout_mode = 2
+text = "x99"
+label_settings = SubResource("LabelSettings_l0on7")

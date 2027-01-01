@@ -1,6 +1,6 @@
 class_name TroopListRow extends Control
 
-const troop_list_row_scene : PackedScene = preload("res://scenes/workshops/ritual/troop_list_row.tscn")
+const troop_list_row_scene : PackedScene = preload("res://scenes/ui-components/troop_list_row.tscn")
 
 @export_group("Components")
 @export var troop_count_container : Control

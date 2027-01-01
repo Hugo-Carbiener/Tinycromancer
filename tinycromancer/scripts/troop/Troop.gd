@@ -7,6 +7,7 @@ class_name Troop extends CharacterBody2D
 @export var type : TroopFactory.TROOPS
 @export_group("Static values")
 @export var icon : Texture2D
+@export var soul_value : int
 
 var target : Troop
 var faction : CombatManager.FACTIONS

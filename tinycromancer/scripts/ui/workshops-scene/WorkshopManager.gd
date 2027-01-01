@@ -1,7 +1,7 @@
 class_name WorkshopManager extends Control
 
 const warcamp_scene : PackedScene = preload("res://scenes/workshops/warcamp_ui.tscn")
-const shop_scene : PackedScene = preload("res://scenes/workshops/shop_ui.tscn")
+const shop_scene : PackedScene = preload("res://scenes/workshops/shop/shop_ui.tscn")
 const ritual_scene : PackedScene = preload("res://scenes/workshops/ritual/ritual_ui.tscn")
 
 @export_group("Data")
